@@ -2,7 +2,6 @@ package com.snackoverflow;
 
 import com.snackoverflow.vendor.MySqlDatabase;
 import com.snackoverflow.vendor.SmsSender;
-import com.snackoverflow.vendor.StripeClient;
 
 import java.time.Clock;
 import java.util.LinkedHashMap;
@@ -12,6 +11,7 @@ import java.util.Map;
 public class OrderService {
     private final PriceCalculator prices;
     private final ReceiptPrinter receipts;
+    private final Payments payments = new Payments();
 
     public OrderService() { this(Clock.systemDefaultZone()); }
 
@@ -32,15 +32,7 @@ public class OrderService {
 
         long total = prices.totalFor(request.items());
 
-        // payment: cash was first, card came in month 3
-        String status;
-        if ("card".equalsIgnoreCase(method)) {
-            StripeClient stripe = new StripeClient("sk_live_51HxSnackOverflowKey");
-            stripe.charge(total, "EGP");
-            status = "PAID";
-        } else {
-            status = "PAY_ON_DELIVERY";
-        }
+        String status = payments.pay(method, total);
 
         // save
         MySqlDatabase db = new MySqlDatabase("orders");

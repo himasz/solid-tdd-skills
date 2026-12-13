@@ -123,7 +123,7 @@ SnackOverflowApp: the composition root, the one place that builds the vendor cli
 - Needs: none
 - New tests: none.
 - Size and risk: 2 files; risk: reordering charge and save (order-of-effects test catches it).
-- [ ] done
+- [x] done
 
 ### Stage 4 (S): storage gets its own class
 - Why: what is stored and how changes for operations, not for orders.
