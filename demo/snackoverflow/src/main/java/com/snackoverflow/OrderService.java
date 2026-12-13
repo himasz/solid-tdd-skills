@@ -6,13 +6,14 @@ import java.time.Clock;
 public class OrderService {
     private final PriceCalculator prices;
     private final ReceiptPrinter receipts;
-    private final Payments payments = new Payments();
+    private final Payments payments;
     private final OrderStore orders = new OrderStore();
     private final CustomerMessages messages = new CustomerMessages();
 
-    OrderService(Clock clock) {
+    OrderService(Clock clock, Payments payments) {
         this.prices = new PriceCalculator(clock);
         this.receipts = new ReceiptPrinter(prices);
+        this.payments = payments;
     }
 
     public Order placeOrder(OrderRequest request) {

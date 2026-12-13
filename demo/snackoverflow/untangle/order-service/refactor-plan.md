@@ -183,7 +183,7 @@ SnackOverflowApp: the composition root, the one place that builds the vendor cli
 - New tests: none (contract tests come in stage 11).
 - Size and risk: 4 files; risk: one StripeClient shared across orders instead of one per charge.
   It holds only the key, so it behaves the same; noted in the commit.
-- [ ] done
+- [x] done
 
 ### Stage 8 (D): an interface for storing orders
 - Why: business code must not depend on the MySQL client.
