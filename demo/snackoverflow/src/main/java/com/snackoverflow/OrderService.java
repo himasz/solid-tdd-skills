@@ -1,15 +1,14 @@
 package com.snackoverflow;
 
-import com.snackoverflow.vendor.SmsSender;
-
 import java.time.Clock;
 
-/** Month 3 of SnackOverflow. Everything lives here. */
+/** Places orders and moves them through delivery, by coordinating the parts that do each job. */
 public class OrderService {
     private final PriceCalculator prices;
     private final ReceiptPrinter receipts;
     private final Payments payments = new Payments();
     private final OrderStore orders = new OrderStore();
+    private final CustomerMessages messages = new CustomerMessages();
 
     public OrderService() { this(Clock.systemDefaultZone()); }
 
@@ -34,10 +33,7 @@ public class OrderService {
 
         long id = orders.save(request.phone(), request.items(), total, status);
         Order order = new Order(id, request.phone(), request.items(), total, status);
-
-        // tell the customer
-        new SmsSender().send(request.phone(),
-                "SnackOverflow: order #" + id + " confirmed, total " + Money.format(total));
+        messages.orderConfirmed(order);
         return order;
     }
 

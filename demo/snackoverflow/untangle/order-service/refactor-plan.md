@@ -152,7 +152,7 @@ SnackOverflowApp: the composition root, the one place that builds the vendor cli
 - Needs: none
 - New tests: none.
 - Size and risk: 2 files; low.
-- [ ] done
+- [x] done
 
 ### Stage 6 (D): one composition root
 - Why: the vendor clients and the clock should be built in one place, not inside business code.
