@@ -168,7 +168,7 @@ SnackOverflowApp: the composition root, the one place that builds the vendor cli
 - Needs: none
 - New tests: none.
 - Size and risk: 4 files (3 production, the fixture: wiring only, not locked); risk: low.
-- [ ] done
+- [x] done
 
 ### Stage 7 (D): an interface for taking card payments
 - Why: business code must not build or depend on the Stripe SDK, or hold its key.

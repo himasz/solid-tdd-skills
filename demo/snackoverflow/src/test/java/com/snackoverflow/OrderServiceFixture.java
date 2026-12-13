@@ -23,7 +23,7 @@ final class OrderServiceFixture implements BeforeEachCallback, AfterEachCallback
 
     /** OrderService whose clock stands still at this Cairo time. */
     static OrderService on(LocalDateTime cairoTime) {
-        return new OrderService(Clock.fixed(cairoTime.atZone(CAIRO).toInstant(), CAIRO));
+        return SnackOverflowApp.orderService(Clock.fixed(cairoTime.atZone(CAIRO).toInstant(), CAIRO));
     }
 
     static OrderRequest request(List<Item> items, String paymentMethod) {

@@ -10,8 +10,6 @@ public class OrderService {
     private final OrderStore orders = new OrderStore();
     private final CustomerMessages messages = new CustomerMessages();
 
-    public OrderService() { this(Clock.systemDefaultZone()); }
-
     OrderService(Clock clock) {
         this.prices = new PriceCalculator(clock);
         this.receipts = new ReceiptPrinter(prices);
