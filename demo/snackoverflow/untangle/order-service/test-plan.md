@@ -155,10 +155,17 @@ Done when: both pass on today's code and each fails under its sabotage.
    Decision: fix now, by ebrahimzidan, 2026-12-13: unknown names ("wallet") are rejected with
    "Unknown payment method: <name>"; "CARD" in any case is card; a missing method stays cash.
 2. Should a reprinted receipt show what was paid? Today: the print day's price. Until decided: pinned.
+   Decision: fix after the refactor, by ebrahimzidan, 2026-12-13
 3. Should a zero-total order (or a quantity of 0) be rejected? Today: accepted, and a card is
    charged 0 EGP. Until decided: pinned.
+   Decision: fix after the refactor (the rule, e.g. reject quantity below 1, to be chosen), by ebrahimzidan, 2026-12-13
 4. Should courier updates follow placed → picked up → delivered? Today: any update, any order.
    Until decided: pinned.
+   Decision: keep, by ebrahimzidan, 2026-12-13
+5. Should the receipt show the Friday discount as a line? Today: no, the lines add up to more
+   than the total. Decision: keep, by ebrahimzidan, 2026-12-13
+6. Should the saved "items" column count snacks instead of lines? Today: lines.
+   Decision: keep (reports may rely on it), by ebrahimzidan, 2026-12-13
 
 ## Not covered on purpose
 - Real Stripe, SMS and MySQL: the vendors' simulator stands in for them.
