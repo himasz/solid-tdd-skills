@@ -2,5 +2,5 @@ package com.snackoverflow;
 
 /** Takes payment for an order total and returns the order status it results in. */
 interface PaymentGateway {
-    String pay(long totalCents);
+    OrderStatus pay(long totalCents);
 }

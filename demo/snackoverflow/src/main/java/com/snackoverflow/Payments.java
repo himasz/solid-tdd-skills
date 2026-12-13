@@ -10,7 +10,7 @@ final class Payments {
         this.byMethod = Map.copyOf(byMethod);
     }
 
-    String pay(String paymentMethod, long total) {
+    OrderStatus pay(String paymentMethod, long total) {
         PaymentGateway gateway = paymentMethod == null ? null : byMethod.get(paymentMethod);
         if (gateway == null) {
             throw new IllegalArgumentException("Unknown payment method: " + paymentMethod);

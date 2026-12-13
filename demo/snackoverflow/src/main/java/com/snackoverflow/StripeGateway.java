@@ -11,8 +11,8 @@ final class StripeGateway implements PaymentGateway {
     }
 
     @Override
-    public String pay(long totalCents) {
+    public OrderStatus pay(long totalCents) {
         stripe.charge(totalCents, "EGP");
-        return "PAID";
+        return OrderStatus.PAID;
     }
 }

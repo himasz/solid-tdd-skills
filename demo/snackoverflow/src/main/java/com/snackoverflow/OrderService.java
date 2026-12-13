@@ -24,7 +24,7 @@ public class OrderService implements PlaceOrder, DeliverOrder {
         }
 
         long total = prices.totalFor(request.items());
-        String status = payments.pay(request.paymentMethod(), total);
+        String status = payments.pay(request.paymentMethod(), total).name();
         Order order = orders.save(request, total, status);
         notifier.orderPlaced(order);
         return order;

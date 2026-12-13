@@ -7,8 +7,8 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 
+import java.util.EnumSet;
 import java.util.List;
-import java.util.Set;
 
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -22,7 +22,7 @@ class PaymentGatewayContractTest {
         @AfterEach void stop() { VendorSimulator.stop(); }
 
         @Test void returns_a_status_an_order_can_be_saved_with() {
-            assertTrue(Set.of("PAID", "PAY_ON_DELIVERY").contains(gateway().pay(6500)));
+            assertTrue(EnumSet.of(OrderStatus.PAID, OrderStatus.PAY_ON_DELIVERY).contains(gateway().pay(6500)));
         }
 
         @Test void charges_the_total_at_most_once_and_never_another_amount() {

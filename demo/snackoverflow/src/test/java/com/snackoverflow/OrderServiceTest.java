@@ -19,11 +19,11 @@ class OrderServiceTest {
     final InMemoryOrderRepository orders = new InMemoryOrderRepository();
     final List<Order> notified = new ArrayList<>();
     final List<Long> charged = new ArrayList<>();
-    PaymentGateway card = total -> { charged.add(total); return "PAID"; };
+    PaymentGateway card = total -> { charged.add(total); return OrderStatus.PAID; };
 
     OrderService service() {
         PriceCalculator prices = new PriceCalculator(MONDAY);
-        PaymentGateway cash = total -> "PAY_ON_DELIVERY";
+        PaymentGateway cash = total -> OrderStatus.PAY_ON_DELIVERY;
         return new OrderService(prices, new ReceiptPrinter(prices),
                 new Payments(Map.of("card", card, "cash", cash)), orders, notified::add);
     }

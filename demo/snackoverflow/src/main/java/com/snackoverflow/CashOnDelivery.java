@@ -4,7 +4,7 @@ package com.snackoverflow;
 final class CashOnDelivery implements PaymentGateway {
 
     @Override
-    public String pay(long totalCents) {
-        return "PAY_ON_DELIVERY";
+    public OrderStatus pay(long totalCents) {
+        return OrderStatus.PAY_ON_DELIVERY;
     }
 }
