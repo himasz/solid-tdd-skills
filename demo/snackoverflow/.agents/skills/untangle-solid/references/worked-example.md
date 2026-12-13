@@ -59,7 +59,20 @@ $ python3 untangle/order-service/values_guard.py lock --tests src/test/java --lo
 values guard: locked 12 tests in 5 files (49 test values, 34 helper/fixture values, 0 skip markers)
 ```
 
-## 4. Plan the refactor (`plan-refactor`)
+## 4. Decide on the odd behaviours
+
+With all twelve tests locked, Sara decides the two pinned oddities:
+
+- **An unknown payment method becomes cash:** keep for now. The partner app may send other
+  method names, and she wants to check before anything is rejected.
+- **A reprinted receipt uses the print day's price:** fix after the refactor. Nobody is hurt
+  today, and after the refactor the fix is one line in `ReceiptPrinter`.
+
+Both stay pinned, so the refactor plan lists both under *Must not change*, and the reprint goes to
+its follow-ups. Had she chosen "fix now", it would have been done here, test-first, before any
+restructuring.
+
+## 5. Plan the refactor (`plan-refactor`)
 
 Eleven stages (the full plan is the example in `plan-refactor`): S 1–5 (PriceCalculator,
 ReceiptPrinter, Payments, OrderStore, CustomerMessages), D 6–8 (one interface per outside detail),
@@ -67,14 +80,14 @@ O 9 (payment methods as plugs, cash as the explicit fallback), L 10 (contract te
 (PlaceOrder, DeliverOrder). *Must not change* starts with the tempting one: the receipt
 recomputes the total with the day it is printed.
 
-## 5. Review the refactor plan (`review-plan`)
+## 6. Review the refactor plan (`review-plan`)
 
 Typical findings (the example in `review-plan`): the draft stage 2 said "receipt class and read
 the stored total" (a behaviour change inside a refactor: removed, moved to follow-ups); the draft
 put all three interfaces in one stage (split into 6, 7, 8); stage 9 didn't say what happens to
 unknown methods (fallback line added). The human approves.
 
-## 6. Refactor in stages (`refactor-in-stages`)
+## 7. Refactor in stages (`refactor-in-stages`)
 
 Each stage: `solid-design` shapes it, small edits with tests and guard after each, removed lines
 accounted for, `solid-review` in stage mode, then a commit whose message explains the stage. No
@@ -114,7 +127,7 @@ dependency was dropped because it looked unnecessary; **fix**: redo stage 2 with
 
 Every later stage reads that line before it starts.
 
-## 7. Report
+## 8. Report
 
 32 tests green: the 12 locked tests, 14 contract checks and 6 new unit tests. Values guard OK,
 12 locked tests unchanged. Vendor code untouched. `OrderService` is a coordinator:

@@ -42,6 +42,7 @@ Done when: every test passes on today's code and fails under its sabotage.
 
 ## Questions for the business
 1. <question>? Today: <what the code does>. Until decided: pinned as today.
+   Decision (after the tests are locked): <keep | fix now | fix after the refactor>, by <name>, <date>
 
 ## Not covered on purpose
 - <thing>, because <reason>.
@@ -130,7 +131,9 @@ Needs: stage 0 (the seam and the fakes)
 
 ## Questions for the business
 1. Should an unknown payment method be rejected? Today: treated as cash. Until decided: pinned.
+   Decision: keep for now (the partner app may send other names; Sara will check), by Sara, 2026-12-14
 2. Should a reprinted receipt show what was paid? Today: today's price. Until decided: pinned.
+   Decision: fix after the refactor, by Sara, 2026-12-14
 
 ## Not covered on purpose
 - Real Stripe, SMS and MySQL: the fakes stand in; a few adapter tests come later.

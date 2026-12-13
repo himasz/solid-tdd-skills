@@ -6,6 +6,7 @@ description: Plan a refactoring of tested code as small stages in plain language
 # Plan the refactor: small stages anyone can follow
 
 **Before you start:** today's behaviour is pinned and the test values are locked (`write-tests`),
+every odd behaviour the tests pinned has a decision (keep, fix now, fix after; `untangle-solid`),
 and the suite is green. If not, stop: run `plan-tests` and `write-tests` first, or have the human
 accept the risk in writing.
 
@@ -46,7 +47,9 @@ randomness, environment, vendor SDKs.
 ### 3. Must not change
 
 Write down, in plain words, the facts that every stage keeps, each with the locked test that pins
-it. Put the **tempting** ones first: behaviour a tidy-up is likely to "fix" by accident.
+it. Put the **tempting** ones first: behaviour a tidy-up is likely to "fix" by accident. Read the
+decisions in the test plan: every *keep* and every *fix after the refactor* goes here (a fix after
+also goes to the follow-ups); a *fix now* is already done and its new value is locked.
 
 - "The receipt recomputes the total with the day it is printed, using the same price rule as
   checkout." (pinned by *a Monday order reprinted on a Friday shows the discounted total*)

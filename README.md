@@ -12,7 +12,8 @@ any agent that supports it: Claude Code, Codex, Cursor, GitHub Copilot, Gemini C
 ```
 plan-tests ─▶ review-plan ─▶ [human approves] ─▶ write-tests (stage by stage, each reviewed) ─▶ lock values
                                                                                                    │
-   ┌───────────────────────────────────────────────────────────────────────────────────────────────┘
+   [human decides each odd behaviour the tests pinned: keep · fix now, test-first · fix after] ◀───┘
+   │
    ▼
 plan-refactor ─▶ review-plan ─▶ [human approves] ─▶ refactor-in-stages ─▶ report ─▶ [human reviews it all] ─▶ tests-first
                                                     (each stage: solid-design → small edits, tests      for every new feature

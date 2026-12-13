@@ -38,6 +38,11 @@ write "none" where it applies.
 - Unit: <classes tested with fakes>
 - Contract: <interface> suite, run against <implementations>
 
+## Decisions on odd behaviours
+| Behaviour | Decision | Done |
+|---|---|---|
+| <e.g. reprints use the print day's price> | <keep, fix now, fix after> | <commit, follow-up, or pinned> |
+
 ## Behaviour notes (pinned, not fixed)
 - <e.g. a reprinted receipt uses the print day's price (pinned by ...)>
 
