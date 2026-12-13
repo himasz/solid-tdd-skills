@@ -39,6 +39,18 @@ class EdgesAndFailuresTest {
     }
 
     @Test
+    void an_item_with_quantity_below_1_is_rejected() {
+        // fixed: decided by ebrahimzidan, 2026-12-13 (question 3); a quantity of 0 used to be charged 0 EGP
+        OrderService monday = on(MONDAY);
+
+        IllegalArgumentException error = assertThrows(IllegalArgumentException.class,
+                () -> monday.placeOrder(request(List.of(new Item("Cola", 1500, 0)), "card")));
+
+        assertEquals("Quantity must be at least 1: Cola", error.getMessage());
+        assertEquals(List.of(), VendorSimulator.events());
+    }
+
+    @Test
     void an_unknown_payment_method_is_rejected() {
         // fixed: decided by ebrahimzidan, 2026-12-13 (question 1); was treated as cash
         OrderService monday = on(MONDAY);

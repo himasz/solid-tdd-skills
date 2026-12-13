@@ -37,15 +37,6 @@ class OddBehaviourTest {
     }
 
     @Test
-    void a_card_order_of_nothing_is_still_charged() {
-        // pins current behaviour; looks wrong: a zero total is accepted and charged (question 3)
-        Order order = on(MONDAY).placeOrder(request(List.of(new Item("Cola", 1500, 0)), "card"));
-
-        assertEquals(List.of("0 EGP"), VendorSimulator.charges());
-        assertEquals("PAID", order.status());
-    }
-
-    @Test
     void the_saved_items_column_counts_lines_not_snacks() {
         on(MONDAY).placeOrder(request(List.of(new Item("Cola", 1500, 3)), "cash"));
 

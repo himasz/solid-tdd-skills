@@ -22,6 +22,11 @@ public class OrderService {
         if (request.items().isEmpty()) {
             throw new IllegalArgumentException("Cart is empty");
         }
+        for (Item item : request.items()) {
+            if (item.quantity() < 1) {
+                throw new IllegalArgumentException("Quantity must be at least 1: " + item.name());
+            }
+        }
         PaymentGateway payment = payments.forName(request.paymentMethod());
 
         long total = prices.totalFor(request.items());

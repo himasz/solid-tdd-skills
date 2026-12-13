@@ -147,6 +147,7 @@ Done when: both pass on today's code and each fails under its sabotage.
 - A reprinted receipt uses the print day's price: stage 5; question 2.
   Fixed after the refactor (question 2): now `a_reprinted_receipt_shows_the_paid_total` (65.00).
 - A card order with a zero total still charges Stripe 0 EGP: stage 5; question 3.
+  Fixed after the refactor (question 3): now `an_item_with_quantity_below_1_is_rejected`.
 - Couriers can skip pickup, or move a delivered order back to picked up: stage 5; question 4.
 - The Friday discount is not shown on the receipt, so the lines don't add up to the total: stage 3.
 - A Stripe key is written in the source code (`sk_live_…`): not a behaviour; a demo placeholder
@@ -162,6 +163,8 @@ Done when: both pass on today's code and each fails under its sabotage.
 3. Should a zero-total order (or a quantity of 0) be rejected? Today: accepted, and a card is
    charged 0 EGP. Until decided: pinned.
    Decision: fix after the refactor (the rule, e.g. reject quantity below 1, to be chosen), by ebrahimzidan, 2026-12-13
+   Done after the report: any line with quantity below 1 rejects the order with
+   "Quantity must be at least 1: <name>", right after the empty-cart check; free items stay allowed.
 4. Should courier updates follow placed → picked up → delivered? Today: any update, any order.
    Until decided: pinned.
    Decision: keep, by ebrahimzidan, 2026-12-13

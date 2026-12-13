@@ -2,12 +2,12 @@
 {"test": "EdgesAndFailuresTest.a_declined_card_saves_and_sends_nothing", "file": "src/test/java/com/snackoverflow/EdgesAndFailuresTest.java", "values": ["b:true", "s:Your card was declined.", "s:card"]}
 {"test": "EdgesAndFailuresTest.a_missing_item_list_fails_before_anything_happens", "file": "src/test/java/com/snackoverflow/EdgesAndFailuresTest.java", "values": ["null", "s:card"]}
 {"test": "EdgesAndFailuresTest.an_empty_cart_is_rejected", "file": "src/test/java/com/snackoverflow/EdgesAndFailuresTest.java", "values": ["s:Cart is empty", "s:card"]}
+{"test": "EdgesAndFailuresTest.an_item_with_quantity_below_1_is_rejected", "file": "src/test/java/com/snackoverflow/EdgesAndFailuresTest.java", "values": ["n:0", "n:1500", "s:Cola", "s:Quantity must be at least 1: Cola", "s:card"]}
 {"test": "EdgesAndFailuresTest.an_unknown_payment_method_is_rejected", "file": "src/test/java/com/snackoverflow/EdgesAndFailuresTest.java", "values": ["s:Unknown payment method: wallet", "s:wallet"]}
 {"test": "MoneyRulesTest.friday_orders_are_ten_percent_off", "file": "src/test/java/com/snackoverflow/MoneyRulesTest.java", "values": ["n:5850", "s:5850 EGP", "s:card"]}
 {"test": "MoneyRulesTest.the_discount_follows_the_cairo_date", "file": "src/test/java/com/snackoverflow/MoneyRulesTest.java", "values": ["n:0", "n:0", "n:0", "n:12", "n:12", "n:17", "n:18", "n:2026", "n:2026", "n:23", "n:59", "n:59", "s:5850 EGP", "s:6500 EGP", "s:card", "s:card"]}
 {"test": "MoneyRulesTest.the_friday_discount_applies_to_cash_too_everywhere_the_total_goes", "file": "src/test/java/com/snackoverflow/MoneyRulesTest.java", "values": ["n:0", "n:0", "n:1", "n:5850", "n:5850", "s:cash", "s:orders", "s:total", "s:total EGP 58.50"]}
 {"test": "MoneyRulesTest.the_friday_discount_cuts_half_cents_off", "file": "src/test/java/com/snackoverflow/MoneyRulesTest.java", "values": ["n:1", "n:1005", "s:904 EGP", "s:Karak tea", "s:card"]}
-{"test": "OddBehaviourTest.a_card_order_of_nothing_is_still_charged", "file": "src/test/java/com/snackoverflow/OddBehaviourTest.java", "values": ["n:0", "n:1500", "s:0 EGP", "s:Cola", "s:PAID", "s:card"]}
 {"test": "OddBehaviourTest.a_missing_payment_method_is_treated_as_cash", "file": "src/test/java/com/snackoverflow/OddBehaviourTest.java", "values": ["null", "s:PAY_ON_DELIVERY"]}
 {"test": "OddBehaviourTest.a_reprinted_receipt_shows_the_paid_total", "file": "src/test/java/com/snackoverflow/OddBehaviourTest.java", "values": ["s:Total: EGP 65.00\\n", "s:card"]}
 {"test": "OddBehaviourTest.couriers_can_deliver_an_order_that_was_never_picked_up", "file": "src/test/java/com/snackoverflow/OddBehaviourTest.java", "values": ["n:1", "n:1", "s:DELIVERED", "s:cash", "s:orders", "s:status"]}
