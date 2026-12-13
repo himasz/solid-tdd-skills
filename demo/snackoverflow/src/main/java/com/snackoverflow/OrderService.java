@@ -4,6 +4,7 @@ import com.snackoverflow.vendor.MySqlDatabase;
 import com.snackoverflow.vendor.SmsSender;
 import com.snackoverflow.vendor.StripeClient;
 
+import java.time.Clock;
 import java.time.DayOfWeek;
 import java.time.LocalDate;
 import java.util.LinkedHashMap;
@@ -11,6 +12,15 @@ import java.util.Map;
 
 /** Month 3 of SnackOverflow. Everything lives here. */
 public class OrderService {
+    private final Clock clock;
+
+    public OrderService() {
+        this(Clock.systemDefaultZone());
+    }
+
+    OrderService(Clock clock) {
+        this.clock = clock;
+    }
 
     public Order placeOrder(OrderRequest request) {
         if (request.items().isEmpty()) {
@@ -22,7 +32,7 @@ public class OrderService {
         for (Item item : request.items()) {
             total += item.priceCents() * item.quantity();
         }
-        if (LocalDate.now().getDayOfWeek() == DayOfWeek.FRIDAY) {
+        if (LocalDate.now(clock).getDayOfWeek() == DayOfWeek.FRIDAY) {
             total = total * 90 / 100;
         }
 
@@ -57,7 +67,7 @@ public class OrderService {
         for (Item item : order.items()) {
             total += item.priceCents() * item.quantity();
         }
-        if (LocalDate.now().getDayOfWeek() == DayOfWeek.FRIDAY) {
+        if (LocalDate.now(clock).getDayOfWeek() == DayOfWeek.FRIDAY) {
             total = total * 90 / 100;
         }
         StringBuilder receipt = new StringBuilder("SnackOverflow receipt #" + order.id() + "\n");
