@@ -70,7 +70,9 @@ again.
 
 - **Agree the target** with the human: which code, which entry points, which public signatures
   must stay, and a short name for `untangle/<target>/`.
-- **Branch:** `untangle/<target>`, if the project uses git.
+- **Branch:** `untangle/<target>`, if the project uses git, starting from a clean working tree.
+  Undo steps in the journey only ever touch the agent's own edits; changes that were already
+  there belong to the human.
 - **Baseline:** run the whole suite. Red or flaky: stop and report. Nothing safe can be built on it.
 
 ## Resuming

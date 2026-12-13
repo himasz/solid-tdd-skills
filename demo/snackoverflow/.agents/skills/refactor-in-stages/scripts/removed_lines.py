@@ -121,6 +121,9 @@ def main(argv):
         sys.exit('removed_lines: run this inside a git repository')
     base = argv[0] if argv else 'HEAD'
     target = argv[1] if len(argv) > 1 else None
+    for rev in [base] + ([target] if target else []):
+        if rev.startswith('-') or git('rev-parse', '--verify', '--quiet', rev + '^{commit}').returncode != 0:
+            sys.exit('removed_lines: %r is not a commit in this repository' % rev)
     now = current_lines(target)
     openers = sorted(now)
     gone_code, gone_tests, total = {}, {}, 0
@@ -168,7 +171,7 @@ def main(argv):
 if __name__ == '__main__':
     try:
         code = main(sys.argv[1:])
-    except BrokenPipeError:      # output piped into head, less, ...
-        os.dup2(os.open(os.devnull, os.O_WRONLY), sys.stdout.fileno())
+    except BrokenPipeError:      # output piped into head or less, closed early
+        sys.stdout = None
         code = 1
     sys.exit(code)

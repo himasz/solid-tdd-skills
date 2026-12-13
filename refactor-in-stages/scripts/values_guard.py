@@ -300,7 +300,7 @@ def tokenize(src, lang):
             line += 1
             i += 1
             continue
-        if c in ' \t\r\f\v﻿':
+        if c in ' \t\r\f\v' or c == '\ufeff':     # whitespace, byte order mark
             i += 1
             continue
         if src.startswith('//', i):
@@ -928,7 +928,23 @@ def fingerprint(values):
 
 # ---------------------------------------------------------------- commands
 
+def check_lock_path(path):
+    """The lock is a .lock file inside the project, and never replaces a file that isn't a lock."""
+    if not path.endswith('.lock'):
+        raise SystemExit('values_guard: the lock file name must end with .lock (got %s)' % path)
+    project = os.path.realpath(os.getcwd())
+    full = os.path.realpath(path)
+    if os.path.commonpath([project, full]) != project:
+        raise SystemExit('values_guard: the lock file must be inside the project folder; run from the project root')
+    if os.path.exists(full):
+        with open(full, encoding='utf-8', errors='replace') as fh:
+            first = fh.readline()
+        if '"values_guard"' not in first:
+            raise SystemExit('values_guard: %s exists and is not a values lock; not overwriting it' % path)
+
+
 def write_lock(path, roots, all_files, scan):
+    check_lock_path(path)
     folder = os.path.dirname(path)
     if folder:
         os.makedirs(folder, exist_ok=True)
@@ -1141,7 +1157,7 @@ def main(argv=None):
 if __name__ == '__main__':
     try:
         code = main()
-    except BrokenPipeError:      # output piped into head, less, ...
-        os.dup2(os.open(os.devnull, os.O_WRONLY), sys.stdout.fileno())
+    except BrokenPipeError:      # output piped into head or less, closed early
+        sys.stdout = None
         code = 1
     sys.exit(code)

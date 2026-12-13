@@ -107,6 +107,16 @@ class RemovedLinesTests(unittest.TestCase):
         self.assertIn('HEAD~1..HEAD', out)
         self.assertIn('long total = prices.totalFor(order.items());', out)
 
+    def test_revisions_cannot_become_git_options(self):
+        proc = subprocess.run([sys.executable, SCRIPT, '--output=hacked.txt'], cwd=self.root,
+                              stdout=subprocess.PIPE, stderr=subprocess.STDOUT, universal_newlines=True)
+        self.assertNotEqual(proc.returncode, 0)
+        self.assertIn('is not a commit', proc.stdout)
+        self.assertFalse(os.path.exists(os.path.join(self.root, 'hacked.txt')))
+        proc = subprocess.run([sys.executable, SCRIPT, 'no-such-branch'], cwd=self.root,
+                              stdout=subprocess.PIPE, stderr=subprocess.STDOUT, universal_newlines=True)
+        self.assertNotEqual(proc.returncode, 0)
+
     def test_imports_and_braces_are_ignored(self):
         self.write('src/main/java/shop/OrderService.java', ORDER_SERVICE.replace('package shop;\n', 'package shop.orders;\n'))
         out = self.run_script()

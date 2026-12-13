@@ -76,6 +76,14 @@ def check_skill(name, problems):
                     continue
                 if '%s/%s' % (folder, f) not in text:
                     problems.append('%s: %s/%s is never mentioned in SKILL.md' % (name, folder, f))
+    for root, _, files in os.walk(os.path.join(ROOT, name)):
+        for f in files:
+            if f in IGNORED:
+                continue
+            with open(os.path.join(root, f), encoding='utf-8', errors='replace') as fh:
+                content = fh.read()
+            if re.search('[\u200b-\u200f\u202a-\u202e\u2060-\u206f\ufeff\U000e0000-\U000e007f]', content):
+                problems.append('%s: invisible Unicode characters in %s' % (name, os.path.relpath(os.path.join(root, f), ROOT)))
     long_lines = [i + 1 for i, line in enumerate(text.splitlines()) if len(line) > 110 and not line.startswith('|')
                   and not line.startswith('description:')]
     if long_lines:

@@ -6,7 +6,9 @@ description: Write the tests from a reviewed and approved test plan, stage by st
 # Write the tests, stage by stage, then lock the values
 
 **Before you start:** an approved test plan (`untangle/<target>/test-plan.md`, reviewed with
-`review-plan`) and a green suite. Read `untangle/<target>/lessons.md` if it exists.
+`review-plan`), a green suite, and a clean working tree (`git status` shows nothing to commit), so
+that undoing a sabotage only ever touches the sabotage. Read `untangle/<target>/lessons.md` if it
+exists.
 
 ## Ground rules
 

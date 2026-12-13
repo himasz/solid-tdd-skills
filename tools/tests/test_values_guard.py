@@ -591,6 +591,27 @@ class ShowAndErrors(unittest.TestCase):
         finally:
             p.cleanup()
 
+    def test_lock_file_must_be_a_lock_inside_the_project(self):
+        p = Project(PYTHON)
+        try:
+            code, out = p.run('lock', '--tests', 'tests', '--lock', 'values.txt')
+            self.assertEqual(code, 1, out)
+            self.assertIn('must end with .lock', out)
+            code, out = p.run('lock', '--tests', 'tests', '--lock', '../outside.lock')
+            self.assertEqual(code, 1, out)
+            self.assertIn('inside the project folder', out)
+            p.write('notes.lock', 'my own notes\n')
+            code, out = p.run('lock', '--tests', 'tests', '--lock', 'notes.lock')
+            self.assertEqual(code, 1, out)
+            self.assertIn('not overwriting', out)
+            self.assertEqual(p.read('notes.lock'), 'my own notes\n')
+            code, out = p.run('lock', '--tests', 'tests', '--lock', 'untangle/values.lock')
+            self.assertEqual(code, 0, out)
+            code, out = p.run('lock', '--tests', 'tests', '--lock', 'untangle/values.lock')
+            self.assertEqual(code, 0, out)          # renewing an existing lock is fine
+        finally:
+            p.cleanup()
+
     def test_python_syntax_error_blocks_lock(self):
         p = Project({'tests/test_bad.py': 'def test_x(:\n    pass\n'})
         try:

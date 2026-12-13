@@ -10,6 +10,10 @@ description: Carry out a reviewed and approved refactor plan one stage at a time
 (`untangle/<target>`). Read `untangle/<target>/lessons.md` if it exists. If anything is missing,
 stop and say which step is missing.
 
+**Start every stage from a clean working tree** (`git status` shows nothing to commit). Then an
+undo can only ever touch this stage's own edits. If the tree isn't clean, stop and ask the human:
+those changes are not yours to commit or discard.
+
 ## After every change: tests and guard
 
 Every edit, however small (moving a method, changing a constructor, renaming), is followed by:
@@ -64,9 +68,12 @@ removed line has no answer, solid-review finds a *Must fix*, or something off li
 
 1. **Stop.** Don't fix forward: don't edit a locked test, don't adjust a value, don't add a
    special case to get green.
-2. **Undo** to the last green state: the last edit (`git restore <file>` or `git restore .`), or
-   the whole stage if you can't tell which edit did it (`git revert <commit>` once committed).
-   Run the tests: green again.
+2. **Undo your own edits only**, back to the last green state: `git restore <the files you just
+   changed>`. If you can't tell which edit did it, set the whole attempt aside with
+   `git stash push --include-untracked -m "stage <n>: failed attempt"` (it stays recoverable; drop
+   it once the stage is green). A committed stage is undone with `git revert <commit>`, which
+   keeps the history. Never discard changes you didn't make, and never use `git reset --hard` or
+   `git clean`. Run the tests: green again.
 3. **Name the cause** in one sentence. `removed_lines.py` and the failing test's name usually
    point at it ("ReceiptPrinter read the stored total instead of recomputing it").
 4. **Fix the cause:** redo the stage in smaller edits, keeping what the cause shows must stay. If
