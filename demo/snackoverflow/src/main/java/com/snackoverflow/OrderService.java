@@ -5,18 +5,16 @@ import com.snackoverflow.vendor.SmsSender;
 import com.snackoverflow.vendor.StripeClient;
 
 import java.time.Clock;
-import java.time.DayOfWeek;
-import java.time.LocalDate;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
 /** Month 3 of SnackOverflow. Everything lives here. */
 public class OrderService {
-    private final Clock clock;
+    private final PriceCalculator prices;
 
     public OrderService() { this(Clock.systemDefaultZone()); }
 
-    OrderService(Clock clock) { this.clock = clock; }
+    OrderService(Clock clock) { this.prices = new PriceCalculator(clock); }
 
     public Order placeOrder(OrderRequest request) {
         if (request.items().isEmpty()) {
@@ -28,14 +26,7 @@ public class OrderService {
             throw new IllegalArgumentException("Unknown payment method: " + method);
         }
 
-        // prices: add up the cart, 10% off on Fridays
-        long total = 0;
-        for (Item item : request.items()) {
-            total += item.priceCents() * item.quantity();
-        }
-        if (LocalDate.now(clock).getDayOfWeek() == DayOfWeek.FRIDAY) {
-            total = total * 90 / 100;
-        }
+        long total = prices.totalFor(request.items());
 
         // payment: cash was first, card came in month 3
         String status;
@@ -64,13 +55,7 @@ public class OrderService {
     }
 
     public String printReceipt(Order order) {
-        long total = 0;
-        for (Item item : order.items()) {
-            total += item.priceCents() * item.quantity();
-        }
-        if (LocalDate.now(clock).getDayOfWeek() == DayOfWeek.FRIDAY) {
-            total = total * 90 / 100;
-        }
+        long total = prices.totalFor(order.items());  // recomputed with the print day, on purpose
         StringBuilder receipt = new StringBuilder("SnackOverflow receipt #" + order.id() + "\n");
         for (Item item : order.items()) {
             receipt.append(item.quantity()).append(" x ").append(item.name()).append("  ")

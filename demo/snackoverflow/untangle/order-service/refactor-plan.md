@@ -95,7 +95,7 @@ SnackOverflowApp: the composition root, the one place that builds the vendor cli
 - Needs: none
 - New tests: none (the locked money and receipt tests cover the rule fully).
 - Size and risk: 2 files; risk: the receipt reading `order.totalCents()` (the reprint test catches it).
-- [ ] done
+- [x] done
 
 ### Stage 2 (S): the receipt layout gets its own class
 - Why: the receipt changes for the shop owner's layout wishes, not for orders.
