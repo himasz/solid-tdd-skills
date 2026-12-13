@@ -107,7 +107,7 @@ SnackOverflowApp: the composition root, the one place that builds the vendor cli
 - Needs: stage 1
 - New tests: none.
 - Size and risk: 2 files; the trap above.
-- [ ] done
+- [x] done
 
 ### Stage 3 (S): taking payment gets its own class
 - Why: payment changes when the bank or the methods change, not when orders do.

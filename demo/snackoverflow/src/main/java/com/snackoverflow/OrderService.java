@@ -11,10 +11,14 @@ import java.util.Map;
 /** Month 3 of SnackOverflow. Everything lives here. */
 public class OrderService {
     private final PriceCalculator prices;
+    private final ReceiptPrinter receipts;
 
     public OrderService() { this(Clock.systemDefaultZone()); }
 
-    OrderService(Clock clock) { this.prices = new PriceCalculator(clock); }
+    OrderService(Clock clock) {
+        this.prices = new PriceCalculator(clock);
+        this.receipts = new ReceiptPrinter(prices);
+    }
 
     public Order placeOrder(OrderRequest request) {
         if (request.items().isEmpty()) {
@@ -54,16 +58,7 @@ public class OrderService {
         return order;
     }
 
-    public String printReceipt(Order order) {
-        long total = prices.totalFor(order.items());  // recomputed with the print day, on purpose
-        StringBuilder receipt = new StringBuilder("SnackOverflow receipt #" + order.id() + "\n");
-        for (Item item : order.items()) {
-            receipt.append(item.quantity()).append(" x ").append(item.name()).append("  ")
-                   .append(Money.format(item.priceCents() * item.quantity())).append("\n");
-        }
-        receipt.append("Total: ").append(Money.format(total)).append("\n");
-        return receipt.toString();
-    }
+    public String printReceipt(Order order) { return receipts.print(order); }
 
     // used by the courier app
     public void pickUp(long orderId) {
