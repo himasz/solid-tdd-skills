@@ -209,7 +209,7 @@ SnackOverflowApp: the composition root, the one place that builds the vendor cli
 - Needs: stages 5 and 6
 - New tests: none.
 - Size and risk: 4 files; low.
-- [ ] done
+- [x] done
 
 ### Stage 10 (O): payment methods become plugs
 - Why: payment methods are a real variation axis (cash and card today); a new one should be a new
