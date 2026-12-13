@@ -1,20 +1,28 @@
 package com.snackoverflow;
 
-/** Takes payment for an order and says its status. */
+import java.util.Map;
+
+/** The payment methods the shop takes, by name. A new method is a new PaymentGateway plus one line of wiring. */
 class Payments {
-    private final PaymentGateway card;
+    private final Map<String, PaymentGateway> byName;
+    private final PaymentGateway whenMissing;
 
-    Payments(PaymentGateway card) { this.card = card; }
+    Payments(Map<String, PaymentGateway> byName, PaymentGateway whenMissing) {
+        this.byName = byName;
+        this.whenMissing = whenMissing;
+    }
 
-    /** Unknown names never get here: placeOrder rejects them first. */
-    String pay(String method, long totalCents) {
-        // payment: cash was first, card came in month 3
-        String status;
-        if ("card".equalsIgnoreCase(method)) {
-            status = card.pay(totalCents);
-        } else {
-            status = "PAY_ON_DELIVERY";
+    /** The method with this name, ignoring case. A missing name means cash (decided 2026-12-13). */
+    PaymentGateway forName(String method) {
+        if (method == null) {
+            return whenMissing;
         }
-        return status;
+        // equalsIgnoreCase, not toLowerCase + get: the same matching as before the plugs
+        for (Map.Entry<String, PaymentGateway> entry : byName.entrySet()) {
+            if (entry.getKey().equalsIgnoreCase(method)) {
+                return entry.getValue();
+            }
+        }
+        throw new IllegalArgumentException("Unknown payment method: " + method);
     }
 }

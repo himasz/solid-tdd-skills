@@ -228,7 +228,7 @@ SnackOverflowApp: the composition root, the one place that builds the vendor cli
 - New tests: none here.
 - Size and risk: 3 files; risk: a fallback changing ("unknown → cash" again, or "null → throw"):
   the three method tests catch both.
-- [ ] done
+- [x] done
 
 ### Stage 11 (L): one contract for every payment gateway
 - Why: PaymentGateway now has two implementations; any of them must be usable wherever Payments

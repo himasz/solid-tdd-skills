@@ -22,15 +22,11 @@ public class OrderService {
         if (request.items().isEmpty()) {
             throw new IllegalArgumentException("Cart is empty");
         }
-        // a missing method still means cash (decided 2026-12-13)
-        String method = request.paymentMethod();
-        if (method != null && !method.equalsIgnoreCase("card") && !method.equalsIgnoreCase("cash")) {
-            throw new IllegalArgumentException("Unknown payment method: " + method);
-        }
+        PaymentGateway payment = payments.forName(request.paymentMethod());
 
         long total = prices.totalFor(request.items());
 
-        String status = payments.pay(method, total);
+        String status = payment.pay(total);
 
         long id = orders.save(request.phone(), request.items(), total, status);
         Order order = new Order(id, request.phone(), request.items(), total, status);
