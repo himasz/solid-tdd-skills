@@ -28,7 +28,7 @@ plan-refactor ─▶ review-plan ─▶ [human approves] ─▶ refactor-in-stag
 | [`plan-refactor`](plan-refactor/) | Plans the refactor as one-move stages (S → D → O → L → I), each with what must not change. |
 | [`refactor-in-stages`](refactor-in-stages/) | Carries out the plan stage by stage: tests and values guard after every change, removed lines accounted for, reviewed. |
 | [`solid-design`](solid-design/) | Decide where boundaries go in classes, modules, services and APIs, with costs as well as benefits. |
-| [`solid-review`](solid-review/) | Review a diff, PR or design through SOLID; in stage mode, hunts hidden behaviour changes first. |
+| [`solid-review`](solid-review/) | Review a diff, PR or design through SOLID. Reads the plan first, so a stage is never judged in isolation; in stage mode, hunts hidden behaviour changes. |
 | [`tests-first`](tests-first/) | TDD: tests as the requirements, written before the code, one red test at a time. |
 
 Every skill can also be used on its own: "use plan-tests on PaymentService", "review this diff with

@@ -103,6 +103,7 @@ the guard, an unexplained removed line, or a *Must fix* review finding. The two 
 | A stage that does two things, or needs a later stage | `review-plan`'s separation check |
 | Several moves in one go | one move per stage, tests after every edit, one commit per stage, a human review |
 | Running only the tests that look related | the full suite before every commit and gate |
+| Judging a stage in isolation (flagging what a later stage will do, missing work pulled in from another stage) | `solid-review` reads the plan first and checks the stage against it |
 | Carrying on after red | the mistake loop: stop, undo, fix the cause; twice → ask |
 
 ## Step 7: the report

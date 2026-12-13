@@ -2,6 +2,19 @@
 
 Questions to ask, with where to look for evidence. Use the sizes that apply to the change.
 
+## Plan match (before anything else)
+
+- Which plan or intent does this change belong to, and which stage or step is it? Is the plan
+  approved?
+- Does the change do this step's moves, all of them and nothing else? Is any work from another
+  stage pulled in, or any of this stage's work missing?
+- Does it keep every *Must not change* fact this stage lists?
+- Does it respect the stage's dependencies (it needs only earlier stages)?
+- Which suspected issues does a later stage already handle? List them as *Planned later*, not
+  findings, unless this change makes that stage harder or riskier.
+- Does the change match the plan's names, ownership and target picture? If not, is it a mistake
+  in the change, or a question about the plan for the human?
+
 ## Behaviour-change hunt (refactor stages, first)
 
 - Do the full suite and the values guard pass when you run them yourself?

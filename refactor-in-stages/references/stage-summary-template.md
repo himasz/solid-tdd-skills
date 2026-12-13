@@ -15,7 +15,8 @@ opening the diff, and know exactly where to look if they do.
 - Full suite before the commit: <passed>/<total> green
 - Values guard: OK, <n> locked tests unchanged, no new skips
 - Removed lines: <k> lines exist nowhere now, all accounted for (table below)
-- solid-review: <no Must fix | findings fixed in the stage>; follow-ups: <list or none>
+- solid-review: plan match <OK: this stage only | what was off plan, and the fix>; <no Must fix |
+  findings fixed in the stage>; planned later: <list or none>; follow-ups: <list or none>
 
 | Removed line | Where it went |
 |---|---|
@@ -44,7 +45,7 @@ order.totalCents(), which would change reprints on a different day.
 - Full suite before the commit: 12/12 green
 - Values guard: OK, 12 locked tests unchanged, no new skips
 - Removed lines: 7 removed, all still exist somewhere (moved verbatim); nothing to account for
-- solid-review: no Must fix; follow-up: none
+- solid-review: plan match OK (stage 2 only); no Must fix; planned later: none; follow-ups: none
 
 **Corrections:** none
 **Surprises:** none
