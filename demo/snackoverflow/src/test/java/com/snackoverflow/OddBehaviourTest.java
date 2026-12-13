@@ -1,0 +1,56 @@
+package com.snackoverflow;
+
+import com.snackoverflow.vendor.VendorSimulator;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+
+import java.util.List;
+
+import static com.snackoverflow.OrderServiceFixture.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+/**
+ * Stage 5: behaviour that looks wrong or redundant. Each is pinned as it is today, not fixed:
+ * see the questions in untangle/order-service/test-plan.md.
+ */
+@ExtendWith(OrderServiceFixture.class)
+class OddBehaviourTest {
+
+    @Test
+    void a_missing_payment_method_is_treated_as_cash() {
+        // kept on purpose: decided by ebrahimzidan, 2026-12-13 (question 1)
+        Order order = on(MONDAY).placeOrder(cart(null));
+
+        assertEquals("PAY_ON_DELIVERY", order.status());
+        assertEquals(List.of(), VendorSimulator.charges());
+    }
+
+    @Test
+    void a_reprinted_receipt_shows_the_paid_total() {
+        // fixed: decided by ebrahimzidan, 2026-12-13 (question 2); used to recompute with the print day (58.50)
+        Order order = on(MONDAY).placeOrder(cart("card"));
+
+        String reprint = on(FRIDAY).printReceipt(order);
+
+        assertTrue(reprint.endsWith("Total: EGP 65.00\n"), reprint);
+    }
+
+    @Test
+    void the_saved_items_column_counts_lines_not_snacks() {
+        on(MONDAY).placeOrder(request(List.of(new Item("Cola", 1500, 3)), "cash"));
+
+        assertEquals(1, VendorSimulator.rows("orders").get(1L).get("items"));
+    }
+
+    @Test
+    void couriers_can_deliver_an_order_that_was_never_picked_up() {
+        // pins current behaviour; looks risky: status changes are not checked (question 4)
+        OrderService monday = on(MONDAY);
+        monday.placeOrder(cart("cash"));
+
+        monday.markDelivered(1);
+
+        assertEquals("DELIVERED", VendorSimulator.rows("orders").get(1L).get("status"));
+    }
+}
