@@ -4,7 +4,9 @@ Status: approved by ebrahimzidan, 2026-12-13 (batch mode: keep going between tes
 Code: `OrderService` (placeOrder, printReceipt, pickUp, markDelivered), called by `CustomerApi.checkout`
 and `CourierApi.pickedUp` / `delivered`
 Tests run with: `mvn -q test`    Baseline: 0 tests, green, about 2 s (2026-12-13; `mvn -q clean test`, see lessons.md)
-Locked tests (filled in by write-tests): none yet    Lock: `untangle/order-service/values.lock`
+Locked tests: PlacingOrdersTest, MoneyRulesTest, ReceiptsTest, EdgesAndFailuresTest, OddBehaviourTest,
+SideEffectsTest, WebLayerDoorsTest (23 tests) and OrderServiceFixture's values, all in src/test/java/com/snackoverflow
+Lock: `untangle/order-service/values.lock`    Check: `python3 untangle/order-service/values_guard.py check --lock untangle/order-service/values.lock`
 
 ## What it does today
 A customer orders snacks and pays by card or cash. On Fridays the whole order is 10% off, and
