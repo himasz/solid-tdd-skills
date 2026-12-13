@@ -48,7 +48,7 @@ For the next unticked stage in the plan:
 5. **Review with `solid-review` in stage mode** on this stage's diff (best as a fresh helper). Give
    it the plan, the stage number and `lessons.md` with the diff: it reads the plan first, so it
    checks that the stage did exactly its planned move and doesn't flag what a later stage will do.
-   Then the behaviour-change hunt, then SOLID at the sizes that apply. Fix *Must fix* and *Off
+   It runs the related tests itself, then the behaviour-change hunt, then SOLID at the sizes that apply. Fix *Must fix* and *Off
    plan* findings inside the stage, with tests and guard after each fix; write the rest into the
    plan's follow-ups, and plan questions go to the human.
 6. **Before committing:** full suite, guard, removed lines again.

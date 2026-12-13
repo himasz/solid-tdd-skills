@@ -110,6 +110,8 @@ clients ignore (tolerant reader), new enum values only if clients handle unknown
 
 ## Tests as design evidence
 
+- Did you run the tests related to the change yourself (changed units, their callers, contract
+  tests, the stage's guard tests), and then the full suite? What was the result?
 - Could the new behaviour be unit-tested without network, database or real time? If not, why?
 - Did any existing test get edited, skipped or weakened in the change? Why?
 - Are there contract tests for new implementations of existing sockets?

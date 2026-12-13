@@ -13,7 +13,7 @@ Kept on purpose: <the must-not-change facts this stage touched, and how they wer
 
 Checks: <n> edits, tests and values guard after each, all green; full suite <passed>/<total>;
 values guard OK (<n> locked tests unchanged, no new skips); solid-review: plan match OK,
-<no Must fix | what was fixed in the stage>.
+related tests <n>/<n> green, <no Must fix | what was fixed in the stage>.
 Removed lines: <none | each line that exists nowhere now, and where it went>
 Planned later: <none | what a later stage handles>
 Corrections: <none | what went red, the cause, the fix (also in lessons.md)>
@@ -36,7 +36,7 @@ order.totalCents(), which would change reprints made on another day.
 
 Checks: 3 edits (move the body, wire ReceiptPrinter, rename), tests and values guard after each,
 all green; full suite 12/12; values guard OK (12 locked tests unchanged, no new skips);
-solid-review: plan match OK, no Must fix.
+solid-review: plan match OK, related tests green (receipt and reprint tests), no Must fix.
 Removed lines: none (7 removed, all moved verbatim)
 Planned later: none
 Corrections: none
