@@ -1,17 +1,15 @@
 package com.snackoverflow;
 
-import com.snackoverflow.vendor.MySqlDatabase;
 import com.snackoverflow.vendor.SmsSender;
 
 import java.time.Clock;
-import java.util.LinkedHashMap;
-import java.util.Map;
 
 /** Month 3 of SnackOverflow. Everything lives here. */
 public class OrderService {
     private final PriceCalculator prices;
     private final ReceiptPrinter receipts;
     private final Payments payments = new Payments();
+    private final OrderStore orders = new OrderStore();
 
     public OrderService() { this(Clock.systemDefaultZone()); }
 
@@ -34,14 +32,7 @@ public class OrderService {
 
         String status = payments.pay(method, total);
 
-        // save
-        MySqlDatabase db = new MySqlDatabase("orders");
-        Map<String, Object> row = new LinkedHashMap<>();
-        row.put("phone", request.phone());
-        row.put("items", request.items().size());
-        row.put("total", total);
-        row.put("status", status);
-        long id = db.insert(row);
+        long id = orders.save(request.phone(), request.items(), total, status);
         Order order = new Order(id, request.phone(), request.items(), total, status);
 
         // tell the customer
@@ -53,11 +44,7 @@ public class OrderService {
     public String printReceipt(Order order) { return receipts.print(order); }
 
     // used by the courier app
-    public void pickUp(long orderId) {
-        new MySqlDatabase("orders").update(orderId, "status", "PICKED_UP");
-    }
+    public void pickUp(long orderId) { orders.updateStatus(orderId, "PICKED_UP"); }
 
-    public void markDelivered(long orderId) {
-        new MySqlDatabase("orders").update(orderId, "status", "DELIVERED");
-    }
+    public void markDelivered(long orderId) { orders.updateStatus(orderId, "DELIVERED"); }
 }

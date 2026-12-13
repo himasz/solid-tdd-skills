@@ -140,7 +140,7 @@ SnackOverflowApp: the composition root, the one place that builds the vendor cli
 - Needs: none
 - New tests: none.
 - Size and risk: 2 files; risk: `items` saved as a `long` (the saved-row test catches the type).
-- [ ] done
+- [x] done
 
 ### Stage 5 (S): the confirmation SMS gets its own class; OrderService coordinates
 - Why: the message changes for marketing, not for orders.
