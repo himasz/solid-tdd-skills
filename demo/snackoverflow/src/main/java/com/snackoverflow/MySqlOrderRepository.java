@@ -6,14 +6,15 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 
 /** Saves orders and their status in MySQL. */
-final class MySqlOrderRepository {
+final class MySqlOrderRepository implements OrderRepository {
     private final MySqlDatabase db;
 
     MySqlOrderRepository(MySqlDatabase db) {
         this.db = db;
     }
 
-    Order save(OrderRequest request, long total, String status) {
+    @Override
+    public Order save(OrderRequest request, long total, String status) {
         Map<String, Object> row = new LinkedHashMap<>();
         row.put("phone", request.phone());
         row.put("items", request.items().size());
@@ -23,7 +24,8 @@ final class MySqlOrderRepository {
         return new Order(id, request.phone(), request.items(), total, status);
     }
 
-    void updateStatus(long orderId, String status) {
+    @Override
+    public void updateStatus(long orderId, String status) {
         db.update(orderId, "status", status);
     }
 }

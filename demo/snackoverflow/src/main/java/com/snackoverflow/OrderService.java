@@ -5,11 +5,11 @@ public class OrderService {
     private final PriceCalculator prices;
     private final ReceiptPrinter receipts;
     private final Payments payments;
-    private final MySqlOrderRepository orders;
-    private final SmsNotifier notifier;
+    private final OrderRepository orders;
+    private final Notifier notifier;
 
     OrderService(PriceCalculator prices, ReceiptPrinter receipts, Payments payments,
-                 MySqlOrderRepository orders, SmsNotifier notifier) {
+                 OrderRepository orders, Notifier notifier) {
         this.prices = prices;
         this.receipts = receipts;
         this.payments = payments;
