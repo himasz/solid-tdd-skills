@@ -74,9 +74,9 @@ Done when: all pass on today's code and each fails under its sabotage.
 ### Stage 3: receipts (2 tests)
 Why: the receipt is a text the customer reads, so every character counts.
 Needs: stage 0
-- [ ] a Monday receipt lists each line and the total: a Monday card order printed on Monday is
+- [x] a Monday receipt lists each line and the total: a Monday card order printed on Monday is
       exactly `"SnackOverflow receipt #1\n2 x Falafel wrap  EGP 50.00\n1 x Cola  EGP 15.00\nTotal: EGP 65.00\n"`.
-- [ ] a Friday receipt shows undiscounted lines and a discounted total: a Friday order printed on
+- [x] a Friday receipt shows undiscounted lines and a discounted total: a Friday order printed on
       Friday is exactly
       `"SnackOverflow receipt #1\n2 x Falafel wrap  EGP 50.00\n1 x Cola  EGP 15.00\nTotal: EGP 58.50\n"`
       (the lines add up to 65.00; the discount is not shown as a line).
