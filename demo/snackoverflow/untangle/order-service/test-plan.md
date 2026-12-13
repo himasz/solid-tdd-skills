@@ -60,14 +60,14 @@ Done when: both pass on today's code and each fails under its sabotage.
 ### Stage 2: money rules (4 tests)
 Why: the price is what the customer pays; mistakes here cost money.
 Needs: stage 0
-- [ ] Friday orders are 10% off: the cart, card, on Friday, then Stripe is charged ["5850 EGP"]
+- [x] Friday orders are 10% off: the cart, card, on Friday, then Stripe is charged ["5850 EGP"]
       and the order total is 5850.
-- [ ] the Friday discount applies to cash too, everywhere the total goes (review): the cart,
+- [x] the Friday discount applies to cash too, everywhere the total goes (review): the cart,
       cash, on Friday, then the returned total is 5850, the saved row's total is 5850 (`Long`) and
       the SMS ends with "total EGP 58.50".
-- [ ] the Friday discount cuts half-cents off: 1 × "Karak tea" at 1005 cents, card, on Friday,
+- [x] the Friday discount cuts half-cents off: 1 × "Karak tea" at 1005 cents, card, on Friday,
       then Stripe is charged ["904 EGP"] (904.5 cut down, not rounded up to 905).
-- [ ] the discount follows the Cairo date: the cart, card, on Thursday 2026-12-17 23:59:59
+- [x] the discount follows the Cairo date: the cart, card, on Thursday 2026-12-17 23:59:59
       Cairo, then charged ["6500 EGP"]; on Friday 2026-12-18 00:00:00 Cairo, then ["5850 EGP"].
 Done when: all pass on today's code and each fails under its sabotage.
 
