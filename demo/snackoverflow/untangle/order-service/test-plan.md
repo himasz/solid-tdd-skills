@@ -3,7 +3,7 @@
 Status: approved by ebrahimzidan, 2026-12-13 (batch mode: keep going between test stages)
 Code: `OrderService` (placeOrder, printReceipt, pickUp, markDelivered), called by `CustomerApi.checkout`
 and `CourierApi.pickedUp` / `delivered`
-Tests run with: `mvn -q test`    Baseline: 0 tests, green, about 2 s (2026-12-13)
+Tests run with: `mvn -q test`    Baseline: 0 tests, green, about 2 s (2026-12-13; `mvn -q clean test`, see lessons.md)
 Locked tests (filled in by write-tests): none yet    Lock: `untangle/order-service/values.lock`
 
 ## What it does today
@@ -50,10 +50,10 @@ Done when: production callers are unchanged, everything compiles, the suite is g
 ### Stage 1: placing orders (2 tests)
 Why: this is what customers do all day.
 Needs: stage 0
-- [ ] a card order on a Monday is charged the full total: Given the cart, paid by "card" on
+- [x] a card order on a Monday is charged the full total: Given the cart, paid by "card" on
       Monday, when the order is placed, then Stripe is charged exactly ["6500 EGP"] and the
       returned order is id 1, the same phone and items, total 6500, status "PAID".
-- [ ] a cash order is not charged: Given the cart, paid by "cash" on Monday, then no charge at
+- [x] a cash order is not charged: Given the cart, paid by "cash" on Monday, then no charge at
       all and the returned order is id 1, total 6500, status "PAY_ON_DELIVERY".
 Done when: both pass on today's code and each fails under its sabotage.
 
