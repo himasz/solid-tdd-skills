@@ -83,6 +83,7 @@ fresh helper.
   run 33 tests that don't exist in src · run `mvn -q clean test` and check the test count matches.
 
 ## Deliberately not done
+- The work folder `untangle/order-service/` is kept (ebrahimzidan, 2026-12-13): CI can keep running the guard.
 - I (interface segregation): each API class already calls only its own methods; PlaceOrder and
   DeliverOrder interfaces would each have one implementation. Agreed when the plan was approved.
 - Composition over inheritance: there is no inheritance.
@@ -92,6 +93,5 @@ fresh helper.
 ## Follow-ups (each one test-first)
 - Question 2: reprints show the paid total. Changes a locked value; one line in ReceiptPrinter.
 - Question 3: reject an order with quantity (or total) 0. Changes a locked value; the rule is still open.
-- **Security, unanswered:** a live-looking Stripe key, `sk_live_51HxSnackOverflowKey`, is in the
-  source code (now only in SnackOverflowApp) and in git history. If it's real: rotate it in Stripe
-  and read it from the environment. Doesn't change a locked value.
+- The Stripe key in SnackOverflowApp is a demo placeholder (confirmed by ebrahimzidan, 2026-12-13),
+  so no hotfix. In a real project it would come from the environment.

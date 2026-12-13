@@ -264,6 +264,4 @@ SnackOverflowApp: the composition root, the one place that builds the vendor cli
   line in ReceiptPrinter.
 - Question 3: reject an order whose quantity (or total) is 0; the rule still to be chosen. Changes
   a locked value (`a_card_order_of_nothing_is_still_charged`).
-- Security: the live Stripe key in the source code. If it is real: rotate it in Stripe and read it
-  from the environment in SnackOverflowApp. Doesn't change a locked value. Waiting for the owner's
-  answer on whether it is real.
+- The Stripe key is a demo placeholder (confirmed by ebrahimzidan, 2026-12-13): no hotfix needed.

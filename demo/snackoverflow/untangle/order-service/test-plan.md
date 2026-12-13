@@ -148,7 +148,8 @@ Done when: both pass on today's code and each fails under its sabotage.
 - A card order with a zero total still charges Stripe 0 EGP: stage 5; question 3.
 - Couriers can skip pickup, or move a delivered order back to picked up: stage 5; question 4.
 - The Friday discount is not shown on the receipt, so the lines don't add up to the total: stage 3.
-- A live Stripe key is written in the source code (`sk_live_…`): not a behaviour; follow-up.
+- A Stripe key is written in the source code (`sk_live_…`): not a behaviour; a demo placeholder
+  (confirmed by ebrahimzidan, 2026-12-13).
 
 ## Questions for the business
 1. Should an unknown payment method be rejected? Today: treated as cash. Until decided: pinned.
