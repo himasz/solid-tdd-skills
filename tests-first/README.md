@@ -1,10 +1,10 @@
 # tests-first
 
-Part of Ebrahim's SOLID skill set for Claude Code: `solid-design` (where the lines go),
+Part of Ebrahim's SOLID skill set for AI coding agents: `solid-design` (where the lines go),
 `untangle-solid` (refactor tangled code safely), `solid-review` (review through SOLID at
 class, service and API size) and `tests-first` (tests as the requirements).
 
-Only `SKILL.md` is loaded automatically; `references/` files are read when the skill needs them.
+Only `SKILL.md` is loaded up front; `references/` files are read when the skill needs them.
 
 ## Sources and credits
 
