@@ -16,9 +16,10 @@ final class SnackOverflowApp {
     }
 
     static OrderService orderService(Clock clock) {
+        PriceCalculator prices = new PriceCalculator(clock);
         return new OrderService(
-                new PriceCalculator(clock),
-                new ReceiptPrinter(),
+                prices,
+                new ReceiptPrinter(prices),
                 new Payments(Map.of(
                         "cash", new CashOnDelivery(),
                         "card", new StripeGateway(new StripeClient(stripeKey(System.getenv()))))),
