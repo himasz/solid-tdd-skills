@@ -16,13 +16,12 @@ final class SnackOverflowApp {
     }
 
     static OrderService orderService(Clock clock) {
-        PriceCalculator prices = new PriceCalculator(clock);
-        PaymentGateway cash = new CashOnDelivery();
-        PaymentGateway card = new StripeGateway(new StripeClient("sk_live_51HxSnackOverflowKey"));
         return new OrderService(
-                prices,
+                new PriceCalculator(clock),
                 new ReceiptPrinter(),
-                new Payments(Map.of("cash", cash, "card", card), cash),
+                new Payments(Map.of(
+                        "cash", new CashOnDelivery(),
+                        "card", new StripeGateway(new StripeClient("sk_live_51HxSnackOverflowKey")))),
                 new MySqlOrderRepository(new MySqlDatabase("orders")),
                 new SmsNotifier(new SmsSender()));
     }

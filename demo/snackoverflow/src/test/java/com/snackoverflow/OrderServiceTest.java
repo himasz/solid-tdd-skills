@@ -25,7 +25,7 @@ class OrderServiceTest {
         PriceCalculator prices = new PriceCalculator(MONDAY);
         PaymentGateway cash = total -> "PAY_ON_DELIVERY";
         return new OrderService(prices, new ReceiptPrinter(),
-                new Payments(Map.of("card", card, "cash", cash), cash), orders, notified::add);
+                new Payments(Map.of("card", card, "cash", cash)), orders, notified::add);
     }
 
     @Test void card_order_is_charged_the_total_saved_with_the_gateway_status_and_the_customer_notified() {

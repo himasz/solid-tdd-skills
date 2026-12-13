@@ -101,13 +101,17 @@ class OrderServicePinTest {
         assertEquals(List.of(), VendorSimulator.events());
     }
 
-    // pins current behaviour; looks like a bug: unknown or missing methods silently become cash
-    @Test void unknown_or_missing_payment_method_is_treated_as_cash() {
+    // changed with the user's agreement: unknown or missing methods are rejected instead of becoming cash
+    @Test void unknown_or_missing_payment_method_is_rejected_with_no_effects() {
         OrderService service = OrderServiceFixture.service(MONDAY);
 
-        assertEquals("PAY_ON_DELIVERY", service.placeOrder(new OrderRequest(PHONE, CART, "bitcoin")).status());
-        assertEquals("PAY_ON_DELIVERY", service.placeOrder(new OrderRequest(PHONE, CART, null)).status());
-        assertEquals(List.of(), VendorSimulator.charges());
+        IllegalArgumentException unknown = assertThrows(IllegalArgumentException.class,
+                () -> service.placeOrder(new OrderRequest(PHONE, CART, "bitcoin")));
+        assertEquals("Unknown payment method: bitcoin", unknown.getMessage());
+        IllegalArgumentException missing = assertThrows(IllegalArgumentException.class,
+                () -> service.placeOrder(new OrderRequest(PHONE, CART, null)));
+        assertEquals("Unknown payment method: null", missing.getMessage());
+        assertEquals(List.of(), VendorSimulator.events());
     }
 
     @Test void receipt_lists_each_line_and_the_total() {

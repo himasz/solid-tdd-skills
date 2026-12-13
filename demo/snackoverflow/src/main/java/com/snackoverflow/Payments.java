@@ -5,16 +5,16 @@ import java.util.Map;
 /** Picks the payment gateway for the order's payment method. Returns the order status. */
 final class Payments {
     private final Map<String, PaymentGateway> byMethod;
-    private final PaymentGateway fallback;
 
-    /** @param fallback used for unknown or missing methods (today: cash, as Month 3 did) */
-    Payments(Map<String, PaymentGateway> byMethod, PaymentGateway fallback) {
+    Payments(Map<String, PaymentGateway> byMethod) {
         this.byMethod = Map.copyOf(byMethod);
-        this.fallback = fallback;
     }
 
     String pay(String paymentMethod, long total) {
-        PaymentGateway gateway = paymentMethod == null ? fallback : byMethod.getOrDefault(paymentMethod, fallback);
+        PaymentGateway gateway = paymentMethod == null ? null : byMethod.get(paymentMethod);
+        if (gateway == null) {
+            throw new IllegalArgumentException("Unknown payment method: " + paymentMethod);
+        }
         return gateway.pay(total);
     }
 }
