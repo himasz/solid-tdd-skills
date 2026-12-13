@@ -19,7 +19,7 @@ final class SnackOverflowApp {
         return new OrderService(
                 prices,
                 new ReceiptPrinter(prices),
-                new Payments(new StripeClient("sk_live_51HxSnackOverflowKey")),
+                new Payments(new StripeGateway(new StripeClient("sk_live_51HxSnackOverflowKey"))),
                 new MySqlOrderRepository(new MySqlDatabase("orders")),
                 new SmsNotifier(new SmsSender()));
     }

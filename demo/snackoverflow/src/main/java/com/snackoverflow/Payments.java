@@ -1,20 +1,17 @@
 package com.snackoverflow;
 
-import com.snackoverflow.vendor.StripeClient;
-
 /** Payment: cash was first, card came in month 3. Returns the order status. */
 final class Payments {
-    private final StripeClient stripe;
+    private final PaymentGateway card;
 
-    Payments(StripeClient stripe) {
-        this.stripe = stripe;
+    Payments(PaymentGateway card) {
+        this.card = card;
     }
 
     String pay(String paymentMethod, long total) {
         String status;
         if ("card".equals(paymentMethod)) {
-            stripe.charge(total, "EGP");
-            status = "PAID";
+            status = card.pay(total);
         } else {
             status = "PAY_ON_DELIVERY";
         }
