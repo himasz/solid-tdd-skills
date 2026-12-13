@@ -242,7 +242,7 @@ SnackOverflowApp: the composition root, the one place that builds the vendor cli
 - Needs: stage 10
 - New tests: PaymentGatewayContractTest (not locked; new tests for a new part).
 - Size and risk: 1 test file; none in production.
-- [ ] done
+- [x] done
 
 ## Not doing
 - **I (interface segregation): skipped.** CustomerApi calls only placeOrder and printReceipt;
