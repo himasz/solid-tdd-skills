@@ -21,8 +21,16 @@ final class SnackOverflowApp {
                 new ReceiptPrinter(),
                 new Payments(Map.of(
                         "cash", new CashOnDelivery(),
-                        "card", new StripeGateway(new StripeClient("sk_live_51HxSnackOverflowKey")))),
+                        "card", new StripeGateway(new StripeClient(stripeKey(System.getenv()))))),
                 new MySqlOrderRepository(new MySqlDatabase("orders")),
                 new SmsNotifier(new SmsSender()));
+    }
+
+    static String stripeKey(Map<String, String> env) {
+        String key = env.get("STRIPE_KEY");
+        if (key == null || key.isBlank()) {
+            throw new IllegalStateException("STRIPE_KEY is not set");
+        }
+        return key;
     }
 }
