@@ -1,7 +1,7 @@
 package com.snackoverflow;
 
 /** Places orders and moves them through delivery, by coordinating the parts that do each job. */
-public class OrderService {
+public class OrderService implements PlaceOrder, DeliverOrder {
     private final PriceCalculator prices;
     private final ReceiptPrinter receipts;
     private final Payments payments;
@@ -17,6 +17,7 @@ public class OrderService {
         this.notifier = notifier;
     }
 
+    @Override
     public Order placeOrder(OrderRequest request) {
         if (request.items().isEmpty()) {
             throw new IllegalArgumentException("Cart is empty");
@@ -29,15 +30,17 @@ public class OrderService {
         return order;
     }
 
+    @Override
     public String printReceipt(Order order) {
         return receipts.print(order);
     }
 
-    // used by the courier app
+    @Override
     public void pickUp(long orderId) {
         orders.updateStatus(orderId, "PICKED_UP");
     }
 
+    @Override
     public void markDelivered(long orderId) {
         orders.updateStatus(orderId, "DELIVERED");
     }
