@@ -25,6 +25,9 @@ Use with the separation check in `SKILL.md`. Each "no" is a finding.
 
 - Does the *Must not change* list contain every tempting behaviour from the test plan, each with
   the locked test that pins it?
+- Does every odd behaviour have a decision in the test plan? Is every *keep* and *fix after* under
+  *Must not change*, every *fix after* also in the follow-ups, and every *fix now* already done
+  with its new value locked?
 - Does every stage name the locked tests that would go red if it changed behaviour, and do those
   tests exist in the lock (`values_guard.py show --lock ...`)?
 - Does every stage list the checks: tests after every change, the values guard, removed lines

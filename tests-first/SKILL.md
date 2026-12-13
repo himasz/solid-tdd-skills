@@ -46,7 +46,8 @@ so; change it only with the user's agreement, as its own step.
 ## Changing behaviour that locked tests pin
 
 In a project with a values lock (`untangle/<target>/values.lock`, from `write-tests`), a change to a
-pinned behaviour changes a locked value. That is a business decision:
+pinned behaviour changes a locked value. That is a business decision (in an untangle, a "fix now"
+or "fix after the refactor" decision, or a new feature):
 
 1. The human approves the new behaviour: name the locked test and its new value.
 2. Change that test first and run it: it fails, for the expected reason.
