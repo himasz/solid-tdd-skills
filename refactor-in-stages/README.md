@@ -1,7 +1,8 @@
 # refactor-in-stages
 
 Carries out an approved refactor plan one stage at a time: tests and the values guard after every
-change, every removed line accounted for, `solid-review` on each stage, a human review before the next.
+change, every removed line accounted for, `solid-review` on each stage, one self-explaining
+commit per stage, and one human review of the whole refactor at the end.
 
 Part of Ebrahim's SOLID + TDD skill set for AI coding agents. `untangle-solid` takes tangled
 code to clean code in reviewed stages: `plan-tests` → `review-plan` → `write-tests` →

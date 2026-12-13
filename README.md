@@ -14,9 +14,9 @@ plan-tests ─▶ review-plan ─▶ [human approves] ─▶ write-tests (stage 
                                                                                                    │
    ┌───────────────────────────────────────────────────────────────────────────────────────────────┘
    ▼
-plan-refactor ─▶ review-plan ─▶ [human approves] ─▶ refactor-in-stages ─▶ report ─▶ tests-first for every new feature
-                                                    (each stage: solid-design → small edits, tests after every
-                                                     change → solid-review → human review)
+plan-refactor ─▶ review-plan ─▶ [human approves] ─▶ refactor-in-stages ─▶ report ─▶ [human reviews it all] ─▶ tests-first
+                                                    (each stage: solid-design → small edits, tests      for every new feature
+                                                     after every change → solid-review → commit)
 ```
 
 | Skill | What it does |
@@ -26,7 +26,7 @@ plan-refactor ─▶ review-plan ─▶ [human approves] ─▶ refactor-in-stag
 | [`review-plan`](review-plan/) | Reviews a test plan or a refactor plan: every stage separate, small, guarded and reviewable on its own. |
 | [`write-tests`](write-tests/) | Writes the planned tests stage by stage, proves each one can fail, locks their values. |
 | [`plan-refactor`](plan-refactor/) | Plans the refactor as one-move stages (S → D → O → L → I), each with what must not change. |
-| [`refactor-in-stages`](refactor-in-stages/) | Carries out the plan stage by stage: tests and values guard after every change, removed lines accounted for, reviewed. |
+| [`refactor-in-stages`](refactor-in-stages/) | Carries out the plan stage by stage: tests and values guard after every change, removed lines accounted for, one self-explaining commit per stage, one human review at the end. |
 | [`solid-design`](solid-design/) | Decide where boundaries go in classes, modules, services and APIs, with costs as well as benefits. |
 | [`solid-review`](solid-review/) | Review a diff, PR or design through SOLID. Reads the plan first, so a stage is never judged in isolation; in stage mode, hunts hidden behaviour changes. |
 | [`tests-first`](tests-first/) | TDD: tests as the requirements, written before the code, one red test at a time. |

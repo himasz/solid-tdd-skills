@@ -37,7 +37,7 @@ Answer each question for every stage, in the table of the review file:
 | Small | Tests: about 8 or fewer. Refactor: one move, a diff a human can review in about five minutes (as a rough guide, 5 files and 200 changed lines). |
 | Own proof | Does it say when it is done, and which tests and checks prove it? |
 | Revertible | Could its commit be reverted on its own (newest first) and leave everything green? |
-| Reviewable | Is it clear what the human will look at when it is finished? |
+| Reviewable | Will its commit make sense on its own when the human reviews all stages at the end? |
 
 Every "no" is a finding. The usual fixes: split a stage that has two purposes; move a change into
 the stage whose purpose it serves; merge two tiny stages that always change together; add the

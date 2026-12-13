@@ -23,7 +23,7 @@ write "none" where it applies.
 | Lock | values.lock: <m> tests, <v> values | <name, date> |
 | Refactor plan | refactor-plan.md: <n> stages | <name, date> |
 | Refactor plan review | refactor-plan.review.md: <k> findings, all resolved | |
-| Refactor | <n> stage commits | each stage by <name> |
+| Refactor | <n> stage commits, each message explains its stage | all stages, at the end, by <name> |
 
 ## Stages
 | # | Principle | What moved | Commit |

@@ -1,9 +1,9 @@
 ---
 name: refactor-in-stages
-description: Carry out a reviewed and approved refactor plan one stage at a time. Each stage is shaped with solid-design, runs the tests and the values guard after every change, accounts for every removed line, is checked with solid-review, and then stops for human review before the next stage; a real mistake is undone and corrected at its cause. Use when executing a refactor plan, continuing an untangle, or inside untangle-solid.
+description: Carry out a reviewed and approved refactor plan one stage at a time. Each stage is shaped with solid-design, runs the tests and the values guard after every change, accounts for every removed line, is checked with solid-review, and is committed with a self-explaining message; the stages run one after another and the human reviews the whole refactor at the end. A real mistake is undone and corrected at its cause. Use when executing a refactor plan, continuing an untangle, or inside untangle-solid.
 ---
 
-# Refactor in stages: one move, every check, then a human look
+# Refactor in stages: one move, every check, one clear commit
 
 **Before you start:** an approved `untangle/<target>/refactor-plan.md` (reviewed with
 `review-plan`), a values lock, a green suite, and a passing guard. Work on a branch
@@ -52,13 +52,27 @@ For the next unticked stage in the plan:
    plan* findings inside the stage, with tests and guard after each fix; write the rest into the
    plan's follow-ups, and plan questions go to the human.
 6. **Before committing:** full suite, guard, removed lines again.
-7. **Commit the stage:** `refactor(stage 6, D): PaymentGateway interface with StripeGateway adapter`.
-   Tick the stage in the plan with the commit id.
-8. **Review gate.** Post the stage summary (`references/stage-summary-template.md`) and wait.
-   Approved: next stage. Changes asked: amend the stage, with tests and guard after each change.
-   Rejected: revert the stage commit, once the human says so.
+7. **Commit the stage** with a message that explains it on its own
+   (`references/stage-commit-template.md`): the subject names the stage
+   (`refactor(stage 6, D): PaymentGateway interface with StripeGateway adapter`), the body says
+   what moved, what was kept on purpose, how it was checked, where every removed line went, and
+   any correction. Tick the stage in the plan with the commit id.
+8. **Go on to the next stage.** There is no human gate between stages: the human reviews the whole
+   refactor at the end, commit by commit. Never start the next stage with anything red or
+   unexplained in the current one.
 
-Never start the next stage with anything red, unexplained or unreviewed in the current one.
+## When to stop and ask during the run
+
+The stages run on their own, but stop and ask the human when:
+
+- the same stage goes red twice, or the same mistake happens in another stage;
+- `solid-review` raises a plan question that blocks the stage (it would need a behaviour change,
+  or another stage first);
+- a public signature outside the agreed list would have to change;
+- the working tree isn't clean at the start of a stage.
+
+Anything that doesn't block the stage (a *Should consider* finding, a follow-up, a question for
+the business) goes into the plan's follow-ups for the final review.
 
 ## When you make a real mistake
 
@@ -81,7 +95,7 @@ removed line has no answer, solid-review finds a *Must fix*, or something off li
    send it back to `plan-refactor`: the corrected stage goes through `review-plan` and the human.
 5. **Prove it:** the failing test and the guard pass, then the full suite.
 6. **Record it** in `untangle/<target>/lessons.md`: `date · stage n · what happened · cause · fix ·
-   rule from now on`, and mention it in the stage summary.
+   rule from now on`, and in the stage's commit message under *Corrections*.
 7. **Red again on the same stage, or the same mistake in another stage: stop and ask the human**,
    with what failed and your best explanation.
 
@@ -99,21 +113,21 @@ show the paid total is a business question for later, test-first. Editing the te
 to `65.00` would turn the suite green and hide the change: the values guard catches that, and
 `removed_lines.py` points straight at the lost `prices.totalFor(...)` line.
 
-## Batch mode
+## Finish: the human reviews everything at once
 
-By default, stop after every stage. Only when the human explicitly asks you not to stop (for
-example in a live demo), carry on without waiting, but still post every stage summary as you go,
-and still stop at anything red.
-
-## Finish
-
-After the last stage, run the full suite and the guard, then `solid-review` over the whole diff
-since the plan's starting commit, and hand back to `untangle-solid` for the report (or write it
-with that skill's template).
+1. Run the full suite and the guard, then `solid-review` over the whole diff since the plan's
+   starting commit, against the plan's target picture.
+2. Write the report (`untangle-solid`'s template), including the list of stage commits.
+3. Hand it to the human for **one review of the whole refactor**: the report, then
+   `git log --reverse <start>..HEAD` (each commit message explains its stage), and `git show
+   <commit>` for any stage they want to look into.
+4. Their answer decides the rest: approved; a change to one stage (a new commit that fixes it,
+   with the same checks); or undoing stages with `git revert`, newest first, once they say so.
+   Because every stage is separate and one commit, any of these touches only what they point at.
 
 ## References
 
 - `references/moves.md`: the mechanics of each move, with examples.
-- `references/stage-summary-template.md`: what to post at each review gate.
+- `references/stage-commit-template.md`: the commit message that explains each stage.
 - `scripts/removed_lines.py`: removed lines that now exist nowhere.
 - `scripts/values_guard.py`: the same guard as in `write-tests`, for projects without a copy.

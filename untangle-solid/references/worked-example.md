@@ -77,7 +77,8 @@ unknown methods (fallback line added). The human approves.
 ## 6. Refactor in stages (`refactor-in-stages`)
 
 Each stage: `solid-design` shapes it, small edits with tests and guard after each, removed lines
-accounted for, `solid-review` in stage mode, commit, human review. Stage 1, for example, left one
+accounted for, `solid-review` in stage mode, then a commit whose message explains the stage. No
+human gate between stages; Sara reviews them all at the end. Stage 1, for example, left one
 removed line with no exact copy elsewhere: `for (Item item : request.items()) {`, accounted for as
 "moved to PriceCalculator.totalFor as `for (Item item : items)`: same loop, the items are now
 passed in".
@@ -131,6 +132,10 @@ public Order placeOrder(OrderRequest request) {
 
 Behaviour notes: unknown methods become cash; reprints use the print day's price. Both pinned,
 both follow-ups.
+
+Then Sara reviews the whole refactor in one go: the report, and `git log --reverse` over the
+eleven stage commits, each one explaining what moved, what was kept on purpose and how it was
+checked. Anything she wants changed in one stage becomes a new commit with the same checks.
 
 ## Then: the follow-up, test-first (`tests-first`)
 
