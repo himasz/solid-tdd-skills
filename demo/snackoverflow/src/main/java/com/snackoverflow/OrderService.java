@@ -11,6 +11,7 @@ import java.util.Map;
 /** Month 3 of SnackOverflow. Everything lives here. */
 public class OrderService {
     private final PriceCalculator prices;
+    private final ReceiptPrinter receipts;
 
     public OrderService() {
         this(Clock.systemDefaultZone());
@@ -18,6 +19,7 @@ public class OrderService {
 
     OrderService(Clock clock) {
         this.prices = new PriceCalculator(clock);
+        this.receipts = new ReceiptPrinter(prices);
     }
 
     public Order placeOrder(OrderRequest request) {
@@ -54,14 +56,7 @@ public class OrderService {
     }
 
     public String printReceipt(Order order) {
-        long total = prices.totalFor(order.items());
-        StringBuilder receipt = new StringBuilder("SnackOverflow receipt #" + order.id() + "\n");
-        for (Item item : order.items()) {
-            receipt.append(item.quantity()).append(" x ").append(item.name()).append("  ")
-                   .append(Money.format(item.priceCents() * item.quantity())).append("\n");
-        }
-        receipt.append("Total: ").append(Money.format(total)).append("\n");
-        return receipt.toString();
+        return receipts.print(order);
     }
 
     // used by the courier app
