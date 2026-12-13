@@ -18,7 +18,7 @@ that behaviour.** This skill runs the journey and keeps the human in charge at e
 | 3. Write the tests | `write-tests` | tests, stage by stage; `values.lock` | **human reviews each stage, approves the lock** |
 | 4. Plan the refactor | `plan-refactor` | `untangle/<target>/refactor-plan.md` | |
 | 5. Review the refactor plan | `review-plan` | fixes in the plan, `refactor-plan.review.md` | **human approves the refactor plan** |
-| 6. Refactor in stages | `refactor-in-stages`, with `solid-design` and `solid-review` on every stage | one self-explaining commit per stage | none between stages |
+| 6. Refactor in stages | `refactor-in-stages`, with `solid-design` and `solid-review` (which runs the related tests) on every stage | one self-explaining commit per stage | none between stages |
 | 7. Report | this skill | `untangle/<target>/report.md` | **human reviews the whole refactor**: report, then the stage commits |
 | Then | `tests-first` | each new feature or fix, test first | human reviews the test list |
 
