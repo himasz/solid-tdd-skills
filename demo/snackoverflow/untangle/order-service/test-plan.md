@@ -130,11 +130,11 @@ Done when: all pass on today's code and each fails under its sabotage.
 Why: the refactor will move the wiring into these classes' no-arg constructors; these tests
 catch broken wiring. They use the real clock, so they assert nothing that depends on the day.
 Needs: stage 0 (the fixture's simulator start/stop)
-- [ ] checkout places the order and returns its receipt: `new CustomerApi().checkout(...)` with
+- [x] checkout places the order and returns its receipt: `new CustomerApi().checkout(...)` with
       the cart and "cash" returns a text starting
       `"SnackOverflow receipt #1\n2 x Falafel wrap  EGP 50.00\n1 x Cola  EGP 15.00\nTotal: EGP "`,
       the events are ["insert", "sms"] and row 1 has status "PAY_ON_DELIVERY".
-- [ ] the courier app updates the same order: after that checkout, `new CourierApi().pickedUp(1)`
+- [x] the courier app updates the same order: after that checkout, `new CourierApi().pickedUp(1)`
       sets "PICKED_UP" and `delivered(1)` sets "DELIVERED".
 Done when: both pass on today's code and each fails under its sabotage.
 
