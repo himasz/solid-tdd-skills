@@ -85,12 +85,12 @@ Done when: both pass on today's code and each fails under its sabotage.
 ### Stage 4: edges and failures (3 tests)
 Why: what happens when the order can't go through.
 Needs: stage 0
-- [ ] a declined card saves and sends nothing: the simulator declines cards; a card order throws
+- [x] a declined card saves and sends nothing: the simulator declines cards; a card order throws
       `CardDeclinedException` with message "Your card was declined." (not wrapped), and the
       vendors recorded no events at all: no charge, no row, no SMS.
-- [ ] an empty cart is rejected: items = [], card, then `IllegalArgumentException` with message
+- [x] an empty cart is rejected: items = [], card, then `IllegalArgumentException` with message
       "Cart is empty" and no events.
-- [ ] a missing item list fails before anything happens: items = null, then
+- [x] a missing item list fails before anything happens: items = null, then
       `NullPointerException` and no events.
 Done when: all pass on today's code and each fails under its sabotage.
 
