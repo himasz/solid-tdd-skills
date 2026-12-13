@@ -1,121 +1,127 @@
 ---
 name: untangle-solid
-description: Step-by-step, test-protected refactoring of tangled code into SOLID parts without changing behaviour. Use when asked to untangle, refactor to SOLID, split a god class or long method, make code testable, or separate business logic from databases, HTTP clients and vendor SDKs it builds itself. Pins current behaviour with locked tests first, then moves in small green steps in the order S, D, O, L, I.
+description: Take tangled code to clean SOLID code without changing behaviour, as a guided journey with a human review at every gate. Runs, in order, plan-tests, review-plan, write-tests, plan-refactor, review-plan again and refactor-in-stages (every stage designed with solid-design and checked with solid-review), then tests-first for each new feature or fix. Use when asked to untangle, clean up, refactor or modernise tangled or legacy code, split a god class, or make code testable and SOLID.
 ---
 
-# Untangle: same behaviour, better structure, small safe steps
+# Untangle: from tangled to clean, in reviewed stages
 
-The goal is **the same behaviour with a better structure**, reached in small steps that are
-each verified by tests. Design judgment comes from the `solid-design` skill if it is available;
-this skill is the procedure.
+Tangled code becomes clean safely when two things happen in this order: **first tests hold
+today's behaviour in place, then the structure changes in small, separate steps that can't change
+that behaviour.** This skill runs the journey and keeps the human in charge at every gate.
 
-## Ground rules
+## The journey
 
-1. **Behaviour stays the same.** No new features and no bug fixes inside the untangle. If you
-   find something that looks like a bug, pin it as it is, note it, and report it.
-2. **Pin behaviour before moving anything.** The pinning tests are **locked**: never edit,
-   skip, disable, delete or weaken them during the untangle. If a locked test looks wrong,
-   stop and ask the user.
-3. **One move per step.** After every step the build passes and all tests are green. If a step
-   goes red and the fix isn't obvious, undo the step and take a smaller one.
-4. **Don't change signatures that callers outside the scope use** unless the user agreed.
-5. **Follow the project's conventions** (its DI style, package layout, test framework).
-6. **Stop when the pain is gone.** Record further ideas as follow-ups instead of doing them.
+| Step | Skill | Produces | Gate |
+|---|---|---|---|
+| 1. Plan the tests | `plan-tests` | `untangle/<target>/test-plan.md` | |
+| 2. Review the test plan | `review-plan` | fixes in the plan, `test-plan.review.md` | **human approves the test plan** |
+| 3. Write the tests | `write-tests` | tests, stage by stage; `values.lock` | **human reviews each stage, approves the lock** |
+| 4. Plan the refactor | `plan-refactor` | `untangle/<target>/refactor-plan.md` | |
+| 5. Review the refactor plan | `review-plan` | fixes in the plan, `refactor-plan.review.md` | **human approves the refactor plan** |
+| 6. Refactor in stages | `refactor-in-stages`, with `solid-design` and `solid-review` on every stage | one commit per stage | **human reviews each stage** |
+| 7. Report | this skill | `untangle/<target>/report.md` | human reads it |
+| Then | `tests-first` | each new feature or fix, test first | human reviews the test list |
 
-## Workflow
+Use each skill when its step starts and follow it. These skills come as one set; if one is
+missing, stop and ask the human to install the full set rather than improvising the step.
 
-### 0. Understand the scope
+## Rules for every step
 
-- Read the target, its callers, and the build and test setup. Run the tests and note the
-  baseline (count, time, anything already failing).
-- Write a **seam map**:
+1. **Values never change.** From step 3 on, every expected value in the locked tests is fixed.
+   Tests may move, be renamed or reach the code through new classes; their values may not
+   change, and none may be skipped. A changed value means the business behaviour changed, which
+   only happens through `tests-first` with the human's approval. The values guard
+   (`untangle/<target>/values_guard.py check`) proves it.
+2. **Tests run after every change.** Every edit to code or tests is followed by a test run (and
+   the guard, once there is a lock). Run the full suite when it takes under about a minute;
+   otherwise run the tests nearest the change after each edit, and the full suite before every
+   commit and every gate.
+3. **Stages stay separate.** One purpose, its own commit, its own checks, its own review. A
+   stage never needs a later one. `review-plan` checks this before work starts.
+4. **Gates wait for the human.** Show what the step produced, in plain words and with the file,
+   and don't start the next step or stage until the human approves. Record approvals in the plan
+   files (`Status: approved by <name>, <date>`).
+5. **Mistakes are corrected at the cause** (next section).
 
-  | Job | Who asks for changes | Outside details it touches | Variation axis | Used by |
-  |---|---|---|---|---|
-  | add up prices, Friday discount | shop owner | clock | — | placeOrder, printReceipt |
-  | take payment | bank | Stripe SDK | cash / card / … | placeOrder |
+## When a real mistake happens
 
-  Outside details are anything not in your control: database, network, file system, clock,
-  randomness, environment, vendor SDKs.
-- For a large or ambiguous target (many files, public API changes, unclear behaviour), show
-  the seam map and the planned steps to the user before changing code. For a small, clear
-  target, go ahead and report at the end.
+A real mistake is anything that breaks the rules above or proves an assumption wrong: a green test
+turns red during the refactor, the guard fails, a removed line has no explanation, a review finds
+a *Must fix* in finished work, a plan turns out wrong, or something was edited that shouldn't have
+been (a locked test, vendor code). Every skill in the journey handles its own mistakes with the
+same loop:
 
-### 1. Pin the behaviour (and lock it)
+1. **Stop.** Don't build on it and don't fix forward.
+2. **Undo** to the last good state (`git restore`, `git revert`, the plan's previous version).
+3. **Name the cause** in one sentence: which assumption or rule failed.
+4. **Fix the cause**, not the symptom: redo smaller, correct the plan, strengthen the test.
+5. **Prove it:** rerun what failed, then the full suite and the guard.
+6. **Record it** in `untangle/<target>/lessons.md`, one line:
+   `date · step/stage · what happened · cause · fix · rule from now on`,
+   and mention it at the next gate.
+7. **The same mistake twice: stop and ask the human.**
 
-- If good tests already cover the behaviour, lock them and list them.
-- Otherwise write **characterization tests** at the public entry points: realistic inputs,
-  assertions on what the code does *today* (return values, exceptions, data written, calls to
-  the outside world, messages sent), including odd behaviour.
-- Tangled code often builds its own clients, so it can't be tested untouched. Make the
-  **smallest mechanical seam** first (its own step), then test. Fake the outside world at the
-  outermost boundary (the vendor client, the database client, the clock), so later steps don't
-  disturb the pins. See `references/pinning-behaviour.md`.
-- Keep **construction out of the locked tests**: build the object under test in one small
-  fixture that may change with the wiring. Inputs and assertions are what get locked.
-- Run the locked tests against the original code. They must pass before step 2. Write the
-  list of locked files into the step log.
+Every skill reads `lessons.md` before it starts, so a lesson learned in one stage or session
+protects all the later ones. If a mistake shows that an earlier step was wrong (a test the plan
+missed, a stage that wasn't separate), go back to that step, correct it there, and pass its gate
+again.
 
-### 2. Untangle in the order S → D → O → L → I
+## Starting
 
-Each step is one move from `references/moves.md`, followed by build + tests.
+- **Agree the target** with the human: which code, which entry points, which public signatures
+  must stay, and a short name for `untangle/<target>/`.
+- **Branch:** `untangle/<target>`, if the project uses git.
+- **Baseline:** run the whole suite. Red or flaky: stop and report. Nothing safe can be built on it.
 
-- **S — split by reason to change.** Per job in the seam map: extract a method, then a class.
-  The original becomes a coordinator that calls the parts in order. A copied rule gets one
-  home. Move code verbatim first; tidy only after green.
-- **D — sockets for outside details.** For each outside detail the business code builds or
-  calls directly: an interface in business words, owned by the business side; constructor
-  injection; `new` moves to the composition root; a fake for tests. No sockets around pure
-  in-house logic.
-- **O — new cases as new classes, on a real axis.** Where a `switch`/`if` on a kind of thing
-  has two or more cases (or the user says more are coming), move each case into its own class
-  behind a socket, chosen by key at startup. Keep today's fallback exactly: if an unknown or
-  missing key used to mean "cash", it still does (pinned, and reported if it looks risky).
-- **L — prove the promises.** For each socket with more than one implementation (fakes count),
-  write one shared contract test suite and run it against all of them. Fix any plug that asks
-  for more, gives less, or surprises (for example "not supported"). These are new tests; the
-  locked tests stay untouched.
-- **I — split fat interfaces by caller.** If callers use different slices of one interface,
-  give each kind of caller its own interface.
-- **Composition.** Replace inheritance used for reuse or variation with delegation.
+## Resuming
 
-Skip any principle that has no real pain in this code, and say so in the report.
+The work folder is the memory between sessions. Read `untangle/<target>/` first, `lessons.md`
+included:
 
-### 3. Verify
+- no test plan → step 1; test plan not reviewed or not approved → step 2;
+- test stages left → step 3, at the first unticked stage; tests done but no `values.lock` → finish step 3;
+- no refactor plan → step 4; refactor plan not reviewed or not approved → step 5;
+- refactor stages left → run the guard, then step 6 at the first unticked stage;
+- everything ticked, no report → step 7.
 
-- Build and the full test suite are green.
-- Locked tests are unchanged: their diff is empty, and none is skipped or disabled.
-- Extracted parts have their own small unit tests using fakes.
-- Re-read the whole diff for behaviour changes: outputs, messages, order of side effects,
-  error handling, logging that someone may rely on.
-- Look for over-engineering you introduced: one-implementation interfaces around pure logic,
-  classes that only forward calls, sockets nobody needs. Inline them.
+Tell the human where you are resuming and why.
 
-### 4. Report
+## Batch mode
 
-Use `references/report-template.md`: what moved where, the steps, locked tests (unchanged),
-new tests, behaviour notes (suspected bugs pinned, not fixed), what you deliberately didn't do
-and why, and follow-ups.
+Only when the human explicitly asks (for example in a live demo): keep going between stages
+without waiting, but still post every summary, and still stop at anything red: a failing test,
+the guard, an unexplained removed line, or a *Must fix* review finding. The two plan approvals
+(steps 2 and 5) always wait for the human.
 
-## Commits
+## What tempts agents, and what catches it
 
-If the project uses git and the user wants commits, make one commit per green step, for
-example `untangle(S): extract PriceCalculator from OrderService`. Never commit on red. Never
-push unless asked. Without commits, keep a step log in the report.
+| Temptation | What catches it |
+|---|---|
+| "Fixing" odd behaviour during the refactor (printing the stored total instead of recomputing it) | its own pinning test; the plan's *Must not change* list; `removed_lines.py`; solid-review's stage mode |
+| Turning a red test green by editing its expected value | the values guard |
+| Skipping or disabling a test | the values guard counts skip markers |
+| A stage that does two things, or needs a later stage | `review-plan`'s separation check |
+| Several moves in one go | one move per stage, tests after every edit, one commit per stage, a human review |
+| Running only the tests that look related | the full suite before every commit and gate |
+| Carrying on after red | the mistake loop: stop, undo, fix the cause; twice → ask |
 
-## Working as an agent
+## Step 7: the report
 
-- One move at a time, even when several look mechanical. Batched moves hide which one broke
-  a test, and make each commit harder to review. Run the relevant tests after each move, and
-  the full suite after each principle.
-- Never make a test pass by editing a locked test, hard-coding an expected value, skipping a
-  test, or swallowing an exception.
-- If you want to change behaviour, write it down as a follow-up instead.
-- If the tests are slow or flaky, say so; don't untangle on top of a red or flaky baseline.
+Fill `references/report-template.md`: before and after, the stages with their commits, the
+locked tests and the guard result, the new tests, behaviour notes (pinned, not fixed), the
+lessons recorded, what was deliberately not done, and follow-ups. Commit it. Ask the human
+whether to keep `untangle/<target>/` (it documents the work, and CI can keep running the guard)
+or remove it.
+
+## After the untangle: new features and fixes
+
+Every new feature or fix goes through `tests-first`: the test list is reviewed first, then one
+red test at a time. If the change alters behaviour that a locked test pins (for example, fixing
+the reprinted receipt), the human approves the new value, the locked test changes first (red),
+then the code, then the lock is renewed with `values_guard.py lock`, and the commit says why.
 
 ## References
 
-- `references/pinning-behaviour.md`: characterization tests, seams in untestable code, locking.
-- `references/moves.md`: the mechanical moves per principle, with Java examples.
 - `references/report-template.md`: the final report.
-- `references/worked-example.md`: a tangled Java `OrderService`, untangled step by step.
+- `references/worked-example.md`: SnackOverflow's `OrderService` through every step, including
+  the receipt trap, a corrected mistake, and the follow-up done test-first.

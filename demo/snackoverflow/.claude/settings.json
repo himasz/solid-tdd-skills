@@ -6,7 +6,12 @@
       "Bash(git diff:*)",
       "Bash(git log:*)",
       "Bash(git add:*)",
-      "Bash(git commit:*)"
+      "Bash(git commit:*)",
+      "Bash(git restore:*)",
+      "Bash(git show:*)",
+      "Bash(python3 untangle/:*)",
+      "Bash(python3 .claude/skills/:*)",
+      "Bash(python3 .agents/skills/:*)"
     ]
   }
 }

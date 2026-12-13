@@ -2,6 +2,19 @@
 
 Questions to ask, with where to look for evidence. Use the sizes that apply to the change.
 
+## Behaviour-change hunt (refactor stages, first)
+
+- Do the full suite and the values guard pass when you run them yourself?
+- For every removed line: where did its effect go? Is anything computed differently, or no longer
+  computed at all?
+- Is any value now read from storage that used to be recomputed (or the other way round)?
+- Did a class lose a dependency (a price rule, a clock, a client) that the moved code used?
+- Did the order of side effects, a default or fallback, rounding, units, the clock or time zone,
+  error handling, or a text change?
+- Did any test change its values, lose an assertion, get skipped, or start computing its
+  expected values from production code?
+- Did a public signature change outside the agreed list?
+
 ## S — one reason to change
 
 - **Class:** Can each changed class be described without "and"? Does one method mix business

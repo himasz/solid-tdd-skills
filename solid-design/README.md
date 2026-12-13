@@ -1,10 +1,11 @@
 # solid-design
 
-Part of Ebrahim's SOLID skill set for AI coding agents: `solid-design` (where the lines go),
-`untangle-solid` (refactor tangled code safely), `solid-review` (review through SOLID at
-class, service and API size) and `tests-first` (tests as the requirements).
+Part of Ebrahim's SOLID + TDD skill set for AI coding agents. `untangle-solid` takes tangled
+code to clean code in reviewed stages: `plan-tests` → `review-plan` → `write-tests` →
+`plan-refactor` → `review-plan` → `refactor-in-stages`, with `solid-design` and `solid-review` on
+every stage, then `tests-first` for each new feature or fix.
 
-Only `SKILL.md` is loaded up front; `references/` files are read when the skill needs them.
+Only `SKILL.md` is loaded up front; `references/` and `scripts/` are used when the skill needs them.
 
 ## Sources and credits
 

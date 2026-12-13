@@ -72,6 +72,10 @@ when it needs to deploy, scale or fail on its own.
 - **Don't fight the framework.** Use its dependency injection and conventions (Spring
   constructor injection, NestJS providers, and so on). See `references/languages.md`.
 - **Structure changes and behaviour changes are separate steps.** Never both in one move.
+  Design decides where code lives, never what it computes: if a cleaner design would change a
+  result (a receipt printing the stored total instead of recomputing it), that's a behaviour
+  change, to be done separately and test-first.
+- **Code changed from this advice runs the tests after every edit.**
 - **Patterns are recipes, not goals.** Use one when a principle asks for it: Strategy for O,
   Adapter for D around a vendor, events/Observer for O between parts, Decorator to add
   behaviour without editing, a factory or DI config at the composition root.
@@ -97,5 +101,26 @@ when it needs to deploy, scale or fail on its own.
 3. What you deliberately did **not** abstract, and why.
 4. Open questions that change the answer (usually: which changes are actually expected?).
 
-Keep it short. If the user wants code, follow up with `untangle-solid` (existing code) or
-`tests-first` (new behaviour) if those skills are available.
+Keep it short. If the user wants code, follow up with `untangle-solid` (existing code, in
+reviewed stages) or `tests-first` (new behaviour) if those skills are available.
+
+**Inside `refactor-in-stages`,** answer for the current stage only: the shape of this one move,
+the names in business words, who owns the interface, what stays concrete, and which dependencies
+the moved code takes with it. Leave later stages to their turn.
+
+## When you make a real mistake
+
+Real mistakes here: advice that would change behaviour; a boundary that doesn't remove the pain
+(every change now touches more places than before); an interface with no second implementation
+and no test need; rules of one size applied at another; a design that fights the framework.
+
+1. **Stop:** say so before anyone builds more on it.
+2. **Undo:** withdraw the advice; if code was already built on it, it is reverted in the step that
+   built it.
+3. **Name the cause** in one sentence (which question was skipped, which size was confused).
+4. **Fix the cause:** give the smallest design that removes today's pain, with its costs.
+5. **Prove it:** the test that couldn't be written before can be written now, the change that was
+   painful now touches one place, and the tests are green.
+6. **Record it** in `untangle/<target>/lessons.md` when there is a work folder, otherwise in the
+   design note: `date · solid-design · what happened · cause · fix · rule from now on`.
+7. **The same mistake twice: stop and ask the human** which changes they actually expect.

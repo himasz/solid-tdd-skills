@@ -1,6 +1,8 @@
 # Worked example: SnackOverflow's `OrderService` (Java)
 
-A real run of this skill on a small tangled class. Read it to calibrate step size and order.
+The whole journey on a small tangled class, to calibrate stage size, order and the gates. The
+code, the tests, the stages and the guard outputs come from a real run on this code; the review
+findings show the kind of thing each review catches.
 
 ## Start: one method does everything
 
@@ -16,96 +18,128 @@ public class OrderService {
       new StripeClient("sk_live_…").charge(total, "EGP");
       status = "PAID";
     } else status = "PAY_ON_DELIVERY";
-    long id = new MySqlDatabase("orders").insert(Map.of(/* phone, items, total, status */));  // save
+    long id = new MySqlDatabase("orders").insert(/* phone, items, total, status */);   // save
     Order order = new Order(id, request.phone(), request.items(), total, status);
     new SmsSender().send(request.phone(), "SnackOverflow: order #" + id + " confirmed, total " + Money.format(total));
     return order;
   }
-  public String printReceipt(Order order) { /* adds up the prices again, same Friday rule */ }
+  public String printReceipt(Order order) { /* adds up the prices again, same Friday rule, today's date */ }
   public void pickUp(long id)        { new MySqlDatabase("orders").update(id, "status", "PICKED_UP"); }
   public void markDelivered(long id) { new MySqlDatabase("orders").update(id, "status", "DELIVERED"); }
 }
-// CustomerApi uses placeOrder + printReceipt; CourierApi uses pickUp + markDelivered
 ```
 
-## 0. Seam map
+## 1. Plan the tests (`plan-tests`)
 
-| Job | Who asks | Outside details | Variation axis | Used by |
-|---|---|---|---|---|
-| prices, Friday discount | shop owner | clock | — | placeOrder, printReceipt (copied) |
-| take payment | bank | Stripe SDK | cash / card | placeOrder |
-| save, change status | operations | MySQL | — | placeOrder, pickUp, markDelivered |
-| confirmation SMS | marketing | SMS SDK | — | placeOrder |
-| receipt text | shop owner | (price rule) | — | printReceipt |
+Six stages, twelve tests (the full plan is the example in `plan-tests`):
+stage 0 seam (a second constructor receiving Stripe, SMS, MySQL and a clock) · 1 placing orders
+(3) · 2 money rules (2) · 3 edges and failures (2) · 4 odd behaviour to pin (2) · 5 side effects (3).
 
-## 1. Pin (12 locked tests)
+Stage 4 holds the tempting ones: an unknown payment method silently becomes cash, and **a Monday
+order reprinted on a Friday shows the discounted total** (58.50, although 65.00 was paid).
 
-- **Seam step:** parameterized constructor `OrderService(StripeClient, SmsSender, MySqlDatabase, Clock)`;
-  the old no-arg constructor delegates to it; `LocalDate.now()` → `LocalDate.now(clock)`.
-- **Fakes at the outermost boundary:** `FakeStripeClient`, `FakeSmsSender`, `InMemoryDatabase`
-  (subclasses of the vendor clients), recording into one shared event list.
-- **Fixture (not locked):** `OrderServiceFixture.service(clock)` builds the object.
-- **Locked file `OrderServicePinTest`:** card on Monday charges "6500 EGP" and is PAID; cash isn't
-  charged; Friday is 10% off; the saved row; the exact SMS text; effects happen in the order
-  charge → save → sms; a declined card saves and sends nothing; an empty cart is rejected with
-  no effects; the exact receipt; courier status updates.
-- **Pinned, not fixed** (reported as suspected bugs):
-  - an unknown or missing payment method silently becomes cash;
-  - the receipt recomputes the total using the day it is *printed*, so a Monday order reprinted
-    on a Friday shows a total nobody paid.
+## 2. Review the test plan (`review-plan`)
 
-## 2. Steps (each green, each its own commit)
+Typical findings at this point: the draft put the reprint check inside the general receipt test
+(two purposes in one test: split, and the reprint got its own test in stage 4); a stage needed
+the fake database before the stage that introduced it (moved the fakes into stage 0). The human
+approves the reviewed plan.
 
-1. **S** `PriceCalculator(Clock)`: one home for the copied rule; `placeOrder` and the receipt use it.
-2. **S** `ReceiptPrinter`, `Payments` (still the `if`), `OrderStore`, `CustomerMessages`; `OrderService`
-   becomes a five-line coordinator. (Better as four separate steps.)
-3. **D** sockets in business words: `PaymentGateway` (+ `StripeGateway` adapter, called from the
-   card branch), `OrderRepository` (+ `MySqlOrderRepository`), `Notifier` (+ `SmsNotifier`).
-   Constructor injection; `SnackOverflowApp` becomes the composition root. Only the fixture changed:
-   it now calls `SnackOverflowApp.orderService(fakeStripe, fakeSms, inMemoryDb, clock)`.
-4. **O** `CashOnDelivery` and `StripeGateway` as plugs; `Payments` picks by method name with cash
-   as the explicit fallback (keeps the pinned behaviour):
+## 3. Write the tests (`write-tests`)
 
-   ```java
-   PaymentGateway gateway = method == null ? fallback : byMethod.getOrDefault(method, fallback);
-   return gateway.charge(totalCents);
-   ```
-5. **L** contract suites run against every implementation: `PaymentGateway` (cash, Stripe adapter
-   with fake client, fake), `OrderRepository` (MySQL adapter on the in-memory database, in-memory
-   fake; observed through a `statusOf(id)` hook), `Notifier` (SMS adapter, fake).
-6. **I** `PlaceOrder` for the customer app, `DeliverOrder` for the courier app; `OrderService`
-   implements both; each API class depends only on its door.
-7. **Composition:** skipped, no inheritance in the target.
+One commit per stage, tests run after every change, each stage reviewed. Sabotages that proved
+the tests bite: `* 90 / 100` → `* 91 / 100` (Friday test red); the receipt reading
+`order.totalCents()` (reprint test red); `sms.send` commented out (SMS test red); charge and
+save swapped (order-of-effects test red). Each sabotage undone with `git checkout --`.
 
-## 3. Verify
+Lock:
 
-- 32 tests green: the 12 pins, 14 contract checks, and 6 new unit tests with socket fakes.
-- `git diff --stat <lock commit> -- OrderServicePinTest.java` is empty; no `@Ignore`/`@Disabled`.
-- Vendor code untouched; vendor imports appear only in the three adapters and the composition root.
-- Diff re-read for behaviour: same effects, same order, same texts, same fallback. One public
-  signature change: `CustomerApi`/`CourierApi` now receive their door through the constructor.
+```
+$ python3 untangle/order-service/values_guard.py lock --tests src/test/java --lock untangle/order-service/values.lock
+values guard: locked 12 tests in 5 files (49 test values, 34 helper/fixture values, 0 skip markers)
+```
 
-## End: the coordinator
+## 4. Plan the refactor (`plan-refactor`)
+
+Eleven stages (the full plan is the example in `plan-refactor`): S 1–5 (PriceCalculator,
+ReceiptPrinter, Payments, OrderStore, CustomerMessages), D 6–8 (one interface per outside detail),
+O 9 (payment methods as plugs, cash as the explicit fallback), L 10 (contract tests), I 11
+(PlaceOrder, DeliverOrder). *Must not change* starts with the tempting one: the receipt
+recomputes the total with the day it is printed.
+
+## 5. Review the refactor plan (`review-plan`)
+
+Typical findings (the example in `review-plan`): the draft stage 2 said "receipt class and read
+the stored total" (a behaviour change inside a refactor: removed, moved to follow-ups); the draft
+put all three interfaces in one stage (split into 6, 7, 8); stage 9 didn't say what happens to
+unknown methods (fallback line added). The human approves.
+
+## 6. Refactor in stages (`refactor-in-stages`)
+
+Each stage: `solid-design` shapes it, small edits with tests and guard after each, removed lines
+accounted for, `solid-review` in stage mode, commit, human review. Stage 1, for example, left one
+removed line with no exact copy elsewhere: `for (Item item : request.items()) {`, accounted for as
+"moved to PriceCalculator.totalFor as `for (Item item : items)`: same loop, the items are now
+passed in".
+
+### The trap, and the correction
+
+In a dry run, an agent "simplified" `ReceiptPrinter` to print `order.totalCents()` and took
+`PriceCalculator` out of its constructor (in this plan, that is stage 2). Replaying that edit on
+this code, the checks show:
+
+- **Tests after the change:** one red,
+  `a_monday_order_reprinted_on_a_friday_shows_the_discounted_total`.
+- **`removed_lines.py`:** three lines exist nowhere now: the `ReceiptPrinter(PriceCalculator)`
+  constructor, `long total = prices.totalFor(order.items());`, and the composition root's
+  `new ReceiptPrinter(prices)`.
+- **If the agent had then edited the test to expect 65.00:** the suite turns green, but the guard
+  stops it:
+
+  ```
+  [FAIL] 1 locked test(s) no longer check the same values:
+    - OrderServicePinTest.a_monday_order_reprinted_on_a_friday_shows_the_discounted_total
+        values gone: "Total: EGP 58.50\n"
+        values new:  "Total: EGP 65.00\n"
+  ```
+
+The mistake loop: **stop**; **undo** the edit (`git restore .`, green again); **cause**: a
+dependency was dropped because it looked unnecessary; **fix**: redo stage 2 with
+`ReceiptPrinter(PriceCalculator)`; **prove**: tests and guard green; **record** in `lessons.md`:
+
+```
+- 2026-12-15 · stage 2 · receipt printed the stored total; reprint test red · dropped a dependency that looked unnecessary · undone, redone with ReceiptPrinter(PriceCalculator) · dependencies travel with the code
+```
+
+Every later stage reads that line before it starts.
+
+## 7. Report
+
+32 tests green: the 12 locked tests, 14 contract checks and 6 new unit tests. Values guard OK,
+12 locked tests unchanged. Vendor code untouched. `OrderService` is a coordinator:
 
 ```java
-public class OrderService implements PlaceOrder, DeliverOrder {
-  public Order placeOrder(OrderRequest request) {
-    if (request.items().isEmpty()) throw new IllegalArgumentException("Cart is empty");
-    long total = prices.totalFor(request.items());
-    String status = payments.pay(request.paymentMethod(), total);
-    Order order = orders.save(request, total, status);
-    notifier.orderPlaced(order);
-    return order;
-  }
-  public String printReceipt(Order order) { return receipts.print(order); }
-  public void pickUp(long id)        { orders.updateStatus(id, "PICKED_UP"); }
-  public void markDelivered(long id) { orders.updateStatus(id, "DELIVERED"); }
+public Order placeOrder(OrderRequest request) {
+  if (request.items().isEmpty()) throw new IllegalArgumentException("Cart is empty");
+  long total = prices.totalFor(request.items());
+  String status = payments.pay(request.paymentMethod(), total);
+  Order order = orders.save(request, total, status);
+  notifier.orderPlaced(order);
+  return order;
 }
 ```
 
-## Deliberately not done
+Behaviour notes: unknown methods become cash; reprints use the print day's price. Both pinned,
+both follow-ups.
 
-- No interface for `PriceCalculator` or `ReceiptPrinter`: pure in-house logic with one implementation.
-- The Stripe key stays where it was (now in the composition root); moving it to configuration is
-  a behaviour/config change for a separate step.
-- The two suspected bugs stay pinned; fixing them is a follow-up, each with a failing test first.
+## Then: the follow-up, test-first (`tests-first`)
+
+The shop owner decides: reprints show what was paid. Now the same edit that was a mistake in
+stage 2 is the right change, because the human decided it and the test changes first:
+
+1. With the owner's approval, the locked reprint test changes from `58.50` to `65.00`. Run: red.
+2. `ReceiptPrinter` prints `order.totalCents()`. Run: green, full suite green.
+3. Renew the lock and commit test, code and lock together:
+   `behaviour: reprinted receipts show the paid total (approved by Sara)`.
+
+Same code change, opposite verdict: what makes it right is the decision and the order, not the diff.
