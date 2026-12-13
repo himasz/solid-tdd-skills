@@ -24,7 +24,7 @@ public class OrderService implements PlaceOrder, DeliverOrder {
         }
 
         long total = prices.totalFor(request.items());
-        String status = payments.pay(request.paymentMethod(), total).name();
+        OrderStatus status = payments.pay(request.paymentMethod(), total);
         Order order = orders.save(request, total, status);
         notifier.orderPlaced(order);
         return order;
@@ -37,11 +37,11 @@ public class OrderService implements PlaceOrder, DeliverOrder {
 
     @Override
     public void pickUp(long orderId) {
-        orders.updateStatus(orderId, "PICKED_UP");
+        orders.updateStatus(orderId, OrderStatus.PICKED_UP);
     }
 
     @Override
     public void markDelivered(long orderId) {
-        orders.updateStatus(orderId, "DELIVERED");
+        orders.updateStatus(orderId, OrderStatus.DELIVERED);
     }
 }

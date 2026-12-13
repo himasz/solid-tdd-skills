@@ -26,8 +26,8 @@ class OrderRepositoryContractTest {
         @AfterEach void stop() { VendorSimulator.stop(); }
 
         @Test void save_returns_the_order_with_a_new_id_and_the_given_total_and_status() {
-            Order first = repository().save(new OrderRequest("+201001234567", CART, "card"), 6500, "PAID");
-            Order second = repository().save(new OrderRequest("+201112223334", CART, "cash"), 6500, "PAY_ON_DELIVERY");
+            Order first = repository().save(new OrderRequest("+201001234567", CART, "card"), 6500, OrderStatus.PAID);
+            Order second = repository().save(new OrderRequest("+201112223334", CART, "cash"), 6500, OrderStatus.PAY_ON_DELIVERY);
 
             assertEquals(new Order(first.id(), "+201001234567", CART, 6500, "PAID"), first);
             assertNotEquals(first.id(), second.id());
@@ -35,10 +35,10 @@ class OrderRepositoryContractTest {
         }
 
         @Test void update_status_changes_only_that_order() {
-            Order first = repository().save(new OrderRequest("+201001234567", CART, "cash"), 6500, "PAY_ON_DELIVERY");
-            Order second = repository().save(new OrderRequest("+201112223334", CART, "cash"), 6500, "PAY_ON_DELIVERY");
+            Order first = repository().save(new OrderRequest("+201001234567", CART, "cash"), 6500, OrderStatus.PAY_ON_DELIVERY);
+            Order second = repository().save(new OrderRequest("+201112223334", CART, "cash"), 6500, OrderStatus.PAY_ON_DELIVERY);
 
-            repository().updateStatus(first.id(), "PICKED_UP");
+            repository().updateStatus(first.id(), OrderStatus.PICKED_UP);
 
             assertEquals("PICKED_UP", statusOf(first.id()));
             assertEquals("PAY_ON_DELIVERY", statusOf(second.id()));

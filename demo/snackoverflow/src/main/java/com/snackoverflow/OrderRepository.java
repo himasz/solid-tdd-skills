@@ -2,7 +2,7 @@ package com.snackoverflow;
 
 /** Where orders and their status are kept. */
 interface OrderRepository {
-    Order save(OrderRequest request, long totalCents, String status);
+    Order save(OrderRequest request, long totalCents, OrderStatus status);
 
-    void updateStatus(long orderId, String status);
+    void updateStatus(long orderId, OrderStatus status);
 }

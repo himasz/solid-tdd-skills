@@ -14,18 +14,18 @@ final class MySqlOrderRepository implements OrderRepository {
     }
 
     @Override
-    public Order save(OrderRequest request, long total, String status) {
+    public Order save(OrderRequest request, long total, OrderStatus status) {
         Map<String, Object> row = new LinkedHashMap<>();
         row.put("phone", request.phone());
         row.put("items", request.items().size());
         row.put("total", total);
-        row.put("status", status);
+        row.put("status", status.name());
         long id = db.insert(row);
-        return new Order(id, request.phone(), request.items(), total, status);
+        return new Order(id, request.phone(), request.items(), total, status.name());
     }
 
     @Override
-    public void updateStatus(long orderId, String status) {
-        db.update(orderId, "status", status);
+    public void updateStatus(long orderId, OrderStatus status) {
+        db.update(orderId, "status", status.name());
     }
 }
