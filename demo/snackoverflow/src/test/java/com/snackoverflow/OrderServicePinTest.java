@@ -122,13 +122,13 @@ class OrderServicePinTest {
                 """, service.printReceipt(order));
     }
 
-    // pins current behaviour; looks like a bug: the receipt recomputes the total on the day it is printed
-    @Test void monday_order_reprinted_on_friday_shows_the_discounted_total() {
+    // changed with the user's agreement: a reprinted receipt shows the total the order was charged
+    @Test void monday_order_reprinted_on_friday_shows_the_total_it_was_charged() {
         Order order = OrderServiceFixture.service(MONDAY).placeOrder(new OrderRequest(PHONE, CART, "card"));
 
         String receipt = OrderServiceFixture.service(FRIDAY).printReceipt(order);
 
-        assertTrue(receipt.endsWith("Total: EGP 58.50\n"), receipt);
+        assertTrue(receipt.endsWith("Total: EGP 65.00\n"), receipt);
         assertEquals(6500, order.totalCents());
     }
 

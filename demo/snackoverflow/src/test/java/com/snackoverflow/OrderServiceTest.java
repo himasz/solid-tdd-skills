@@ -24,7 +24,7 @@ class OrderServiceTest {
     OrderService service() {
         PriceCalculator prices = new PriceCalculator(MONDAY);
         PaymentGateway cash = total -> "PAY_ON_DELIVERY";
-        return new OrderService(prices, new ReceiptPrinter(prices),
+        return new OrderService(prices, new ReceiptPrinter(),
                 new Payments(Map.of("card", card, "cash", cash), cash), orders, notified::add);
     }
 

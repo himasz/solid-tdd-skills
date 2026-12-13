@@ -21,7 +21,7 @@ final class SnackOverflowApp {
         PaymentGateway card = new StripeGateway(new StripeClient("sk_live_51HxSnackOverflowKey"));
         return new OrderService(
                 prices,
-                new ReceiptPrinter(prices),
+                new ReceiptPrinter(),
                 new Payments(Map.of("cash", cash, "card", card), cash),
                 new MySqlOrderRepository(new MySqlDatabase("orders")),
                 new SmsNotifier(new SmsSender()));
