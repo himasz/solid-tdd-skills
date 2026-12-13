@@ -18,17 +18,11 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 class OddBehaviourTest {
 
     @Test
-    void anything_other_than_exactly_card_is_treated_as_cash() {
-        // pins current behaviour; looks risky: unknown methods are not rejected (question 1)
-        OrderService monday = on(MONDAY);
+    void a_missing_payment_method_is_treated_as_cash() {
+        // kept on purpose: decided by ebrahimzidan, 2026-12-13 (question 1)
+        Order order = on(MONDAY).placeOrder(cart(null));
 
-        Order wallet = monday.placeOrder(cart("wallet"));
-        Order missing = monday.placeOrder(cart(null));
-        Order upperCase = monday.placeOrder(cart("CARD"));
-
-        assertEquals("PAY_ON_DELIVERY", wallet.status());
-        assertEquals("PAY_ON_DELIVERY", missing.status());
-        assertEquals("PAY_ON_DELIVERY", upperCase.status());
+        assertEquals("PAY_ON_DELIVERY", order.status());
         assertEquals(List.of(), VendorSimulator.charges());
     }
 

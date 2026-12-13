@@ -142,6 +142,8 @@ Done when: both pass on today's code and each fails under its sabotage.
 
 ## Looks wrong (pinned, not fixed)
 - Anything but exactly "card" (including "CARD" and null) becomes cash: stage 5; question 1.
+  Fixed (question 1): see `an_unknown_payment_method_is_rejected`, `card_in_capitals_is_a_card_order`;
+  null stays cash, pinned by `a_missing_payment_method_is_treated_as_cash`.
 - A reprinted receipt uses the print day's price: stage 5; question 2.
 - A card order with a zero total still charges Stripe 0 EGP: stage 5; question 3.
 - Couriers can skip pickup, or move a delivered order back to picked up: stage 5; question 4.
@@ -150,6 +152,8 @@ Done when: both pass on today's code and each fails under its sabotage.
 
 ## Questions for the business
 1. Should an unknown payment method be rejected? Today: treated as cash. Until decided: pinned.
+   Decision: fix now, by ebrahimzidan, 2026-12-13: unknown names ("wallet") are rejected with
+   "Unknown payment method: <name>"; "CARD" in any case is card; a missing method stays cash.
 2. Should a reprinted receipt show what was paid? Today: the print day's price. Until decided: pinned.
 3. Should a zero-total order (or a quantity of 0) be rejected? Today: accepted, and a card is
    charged 0 EGP. Until decided: pinned.

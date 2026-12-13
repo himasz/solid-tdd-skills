@@ -39,6 +39,18 @@ class EdgesAndFailuresTest {
     }
 
     @Test
+    void an_unknown_payment_method_is_rejected() {
+        // fixed: decided by ebrahimzidan, 2026-12-13 (question 1); was treated as cash
+        OrderService monday = on(MONDAY);
+
+        IllegalArgumentException error = assertThrows(IllegalArgumentException.class,
+                () -> monday.placeOrder(cart("wallet")));
+
+        assertEquals("Unknown payment method: wallet", error.getMessage());
+        assertEquals(List.of(), VendorSimulator.events());
+    }
+
+    @Test
     void a_missing_item_list_fails_before_anything_happens() {
         OrderService monday = on(MONDAY);
 

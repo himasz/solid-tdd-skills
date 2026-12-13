@@ -22,6 +22,11 @@ public class OrderService {
         if (request.items().isEmpty()) {
             throw new IllegalArgumentException("Cart is empty");
         }
+        // a missing method still means cash (decided 2026-12-13)
+        String method = request.paymentMethod();
+        if (method != null && !method.equalsIgnoreCase("card") && !method.equalsIgnoreCase("cash")) {
+            throw new IllegalArgumentException("Unknown payment method: " + method);
+        }
 
         // prices: add up the cart, 10% off on Fridays
         long total = 0;
@@ -34,7 +39,7 @@ public class OrderService {
 
         // payment: cash was first, card came in month 3
         String status;
-        if ("card".equals(request.paymentMethod())) {
+        if ("card".equalsIgnoreCase(method)) {
             StripeClient stripe = new StripeClient("sk_live_51HxSnackOverflowKey");
             stripe.charge(total, "EGP");
             status = "PAID";

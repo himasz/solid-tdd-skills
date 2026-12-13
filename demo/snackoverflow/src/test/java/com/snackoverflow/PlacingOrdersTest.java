@@ -22,6 +22,15 @@ class PlacingOrdersTest {
     }
 
     @Test
+    void card_in_capitals_is_a_card_order() {
+        // fixed: decided by ebrahimzidan, 2026-12-13 (question 1); was treated as cash
+        Order order = on(MONDAY).placeOrder(cart("CARD"));
+
+        assertEquals(List.of("6500 EGP"), VendorSimulator.charges());
+        assertEquals("PAID", order.status());
+    }
+
+    @Test
     void a_cash_order_is_not_charged() {
         Order order = on(MONDAY).placeOrder(cart("cash"));
 
