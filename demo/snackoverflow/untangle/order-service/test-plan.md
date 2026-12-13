@@ -145,6 +145,7 @@ Done when: both pass on today's code and each fails under its sabotage.
   Fixed (question 1): see `an_unknown_payment_method_is_rejected`, `card_in_capitals_is_a_card_order`;
   null stays cash, pinned by `a_missing_payment_method_is_treated_as_cash`.
 - A reprinted receipt uses the print day's price: stage 5; question 2.
+  Fixed after the refactor (question 2): now `a_reprinted_receipt_shows_the_paid_total` (65.00).
 - A card order with a zero total still charges Stripe 0 EGP: stage 5; question 3.
 - Couriers can skip pickup, or move a delivered order back to picked up: stage 5; question 4.
 - The Friday discount is not shown on the receipt, so the lines don't add up to the total: stage 3.
@@ -156,7 +157,8 @@ Done when: both pass on today's code and each fails under its sabotage.
    Decision: fix now, by ebrahimzidan, 2026-12-13: unknown names ("wallet") are rejected with
    "Unknown payment method: <name>"; "CARD" in any case is card; a missing method stays cash.
 2. Should a reprinted receipt show what was paid? Today: the print day's price. Until decided: pinned.
-   Decision: fix after the refactor, by ebrahimzidan, 2026-12-13
+   Decision: fix after the refactor, by ebrahimzidan, 2026-12-13. Done after the report: reprints
+   show the order's stored total; the locked value changed 58.50 → 65.00 with approval.
 3. Should a zero-total order (or a quantity of 0) be rejected? Today: accepted, and a card is
    charged 0 EGP. Until decided: pinned.
    Decision: fix after the refactor (the rule, e.g. reject quantity below 1, to be chosen), by ebrahimzidan, 2026-12-13

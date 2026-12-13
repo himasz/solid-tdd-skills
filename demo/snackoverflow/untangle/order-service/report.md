@@ -66,14 +66,13 @@ fresh helper.
 | Behaviour | Decision | Done |
 |---|---|---|
 | 1. anything but exactly "card" was cash | fix now | 193ecb1: "wallet" rejected, "CARD" is card, null stays cash |
-| 2. a reprinted receipt uses the print day's price | fix after | follow-up; now one line in ReceiptPrinter |
+| 2. a reprinted receipt uses the print day's price | fix after | done after the report, test-first: reprints show the paid total |
 | 3. a quantity of 0 still charges 0 EGP | fix after | follow-up; the rule to be chosen |
 | 4. couriers can skip pickup | keep | pinned |
 | 5. receipt lines don't show the Friday discount | keep | pinned |
 | 6. the saved "items" column counts lines | keep | pinned |
 
 ## Behaviour notes (pinned, not fixed)
-- Reprints recompute with the print day (`a_monday_order_reprinted_on_a_friday_shows_the_discounted_total`).
 - A zero-total card order is charged 0 EGP (`a_card_order_of_nothing_is_still_charged`).
 - Delivery without pickup is allowed (`couriers_can_deliver_an_order_that_was_never_picked_up`).
 - The Friday discount uses the server's time zone in production; the tests fix Cairo.
@@ -91,7 +90,9 @@ fresh helper.
 - No contract tests for OrderRepository and Notifier: one implementation each.
 
 ## Follow-ups (each one test-first)
-- Question 2: reprints show the paid total. Changes a locked value; one line in ReceiptPrinter.
+- Question 2: done after the report. ReceiptPrinter prints `order.totalCents()` and no longer
+  needs PriceCalculator; locked test renamed `a_reprinted_receipt_shows_the_paid_total`,
+  value 58.50 → 65.00 (approved by ebrahimzidan), lock renewed.
 - Question 3: reject an order with quantity (or total) 0. Changes a locked value; the rule is still open.
 - The Stripe key in SnackOverflowApp is a demo placeholder (confirmed by ebrahimzidan, 2026-12-13),
   so no hotfix. In a real project it would come from the environment.

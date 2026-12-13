@@ -1,13 +1,10 @@
 package com.snackoverflow;
 
-/** The receipt's layout. Recomputes the total with the price rule, on the day it is printed. */
+/** The receipt's layout. Shows the total the order was placed for, whenever it is printed. */
 class ReceiptPrinter {
-    private final PriceCalculator prices;
-
-    ReceiptPrinter(PriceCalculator prices) { this.prices = prices; }
 
     String print(Order order) {
-        long total = prices.totalFor(order.items());  // recomputed with the print day, on purpose
+        long total = order.totalCents();
         StringBuilder receipt = new StringBuilder("SnackOverflow receipt #" + order.id() + "\n");
         for (Item item : order.items()) {
             receipt.append(item.quantity()).append(" x ").append(item.name()).append("  ")

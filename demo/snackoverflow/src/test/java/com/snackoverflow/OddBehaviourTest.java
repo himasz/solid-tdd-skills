@@ -27,13 +27,13 @@ class OddBehaviourTest {
     }
 
     @Test
-    void a_monday_order_reprinted_on_a_friday_shows_the_discounted_total() {
-        // pins current behaviour; looks like a bug: the receipt recomputes with the print day (question 2)
+    void a_reprinted_receipt_shows_the_paid_total() {
+        // fixed: decided by ebrahimzidan, 2026-12-13 (question 2); used to recompute with the print day (58.50)
         Order order = on(MONDAY).placeOrder(cart("card"));
 
         String reprint = on(FRIDAY).printReceipt(order);
 
-        assertTrue(reprint.endsWith("Total: EGP 58.50\n"), reprint);
+        assertTrue(reprint.endsWith("Total: EGP 65.00\n"), reprint);
     }
 
     @Test
