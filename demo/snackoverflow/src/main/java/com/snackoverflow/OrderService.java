@@ -7,13 +7,14 @@ public class OrderService {
     private final PriceCalculator prices;
     private final ReceiptPrinter receipts;
     private final Payments payments;
-    private final OrderStore orders = new OrderStore();
+    private final OrderRepository orders;
     private final CustomerMessages messages = new CustomerMessages();
 
-    OrderService(Clock clock, Payments payments) {
+    OrderService(Clock clock, Payments payments, OrderRepository orders) {
         this.prices = new PriceCalculator(clock);
         this.receipts = new ReceiptPrinter(prices);
         this.payments = payments;
+        this.orders = orders;
     }
 
     public Order placeOrder(OrderRequest request) {

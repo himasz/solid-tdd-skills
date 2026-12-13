@@ -6,13 +6,15 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
-/** Saves orders and changes their status. */
-class OrderStore {
-    // one client for every call (today: one per call); it holds only the table name
-    private final MySqlDatabase db = new MySqlDatabase("orders");
+/** Orders in MySQL, table "orders". */
+class MySqlOrderRepository implements OrderRepository {
+    private final MySqlDatabase db;
+
+    MySqlOrderRepository(MySqlDatabase db) { this.db = db; }
 
     /** Saves a new order row and returns its id. "items" is the number of lines, not of snacks. */
-    long save(String phone, List<Item> items, long totalCents, String status) {
+    @Override
+    public long save(String phone, List<Item> items, long totalCents, String status) {
         Map<String, Object> row = new LinkedHashMap<>();
         row.put("phone", phone);
         row.put("items", items.size());
@@ -21,7 +23,8 @@ class OrderStore {
         return db.insert(row);
     }
 
-    void updateStatus(long orderId, String status) {
+    @Override
+    public void updateStatus(long orderId, String status) {
         db.update(orderId, "status", status);
     }
 }

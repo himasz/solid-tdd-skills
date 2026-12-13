@@ -196,7 +196,7 @@ SnackOverflowApp: the composition root, the one place that builds the vendor cli
 - Needs: stages 4 and 6
 - New tests: none.
 - Size and risk: 4 files; low.
-- [ ] done
+- [x] done
 
 ### Stage 9 (D): an interface for telling the customer
 - Why: business code must not depend on the SMS SDK.
