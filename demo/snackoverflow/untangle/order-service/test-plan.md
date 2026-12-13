@@ -110,17 +110,18 @@ Needs: stage 0
       `markDelivered(1)` alone sets the row's status to "DELIVERED". Looks risky (question 4).
 Done when: all pass on today's code and each fails under its sabotage.
 
-### Stage 6: side effects (4 tests)
+### Stage 6: side effects (5 tests)
 Why: what the outside world sees, with exact values and in order.
 Needs: stage 0
-- [ ] one SMS with the exact text: a Monday card order sends exactly one message,
+- [x] one SMS with the exact text: a Monday card order sends exactly one message,
       `"+201001234567 | SnackOverflow: order #1 confirmed, total EGP 65.00"`.
-- [ ] the order is saved with exact values: a Monday card order leaves row 1 equal to
+- [x] the order is saved with exact values: a Monday card order leaves row 1 equal to
       {phone "+201001234567", items 2 (`Integer`), total 6500 (`Long`), status "PAID"}, and no
       other row.
-- [ ] order of effects: a card order records events ["charge", "insert", "sms"]; a cash order
-      records ["insert", "sms"].
-- [ ] courier updates: after a cash order, `pickUp(1)` sets status "PICKED_UP", then
+- [x] order of effects, card: a card order records events ["charge", "insert", "sms"].
+- [x] order of effects, cash: a cash order records ["insert", "sms"]. (added: split from one
+      test into two, so each has one purpose and its own sabotage)
+- [x] courier updates: after a cash order, `pickUp(1)` sets status "PICKED_UP", then
       `markDelivered(1)` sets "DELIVERED"; all events are exactly
       ["insert", "sms", "update", "update"] and there is still exactly one SMS (review).
 Done when: all pass on today's code and each fails under its sabotage.
