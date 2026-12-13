@@ -97,16 +97,16 @@ Done when: all pass on today's code and each fails under its sabotage.
 ### Stage 5: odd behaviour to pin (5 tests)
 Why: each of these looks redundant or wrong, so a tidy-up is tempted to "fix" it by accident.
 Needs: stage 0
-- [ ] anything other than exactly "card" is treated as cash: payment methods "wallet", null and
+- [x] anything other than exactly "card" is treated as cash: payment methods "wallet", null and
       "CARD" each give status "PAY_ON_DELIVERY" and no charge. Looks risky (question 1).
-- [ ] a Monday order reprinted on a Friday shows the discounted total: placed Monday (6500 paid),
+- [x] a Monday order reprinted on a Friday shows the discounted total: placed Monday (6500 paid),
       printed on Friday, the receipt ends `"Total: EGP 58.50\n"`. The receipt recomputes the
       total with the print day. Looks like a bug (question 2).
-- [ ] a card order of nothing is still charged: 1 × "Cola" at 1500 cents with quantity 0, card,
+- [x] a card order of nothing is still charged: 1 × "Cola" at 1500 cents with quantity 0, card,
       on Monday, then Stripe is charged ["0 EGP"] and the status is "PAID". Looks wrong (question 3).
-- [ ] the saved "items" column counts lines, not snacks: 1 × line "Cola" with quantity 3, cash,
+- [x] the saved "items" column counts lines, not snacks: 1 × line "Cola" with quantity 3, cash,
       then the saved row has items = 1 (an `Integer`), not 3.
-- [ ] couriers can deliver an order that was never picked up: a placed order, then
+- [x] couriers can deliver an order that was never picked up: a placed order, then
       `markDelivered(1)` alone sets the row's status to "DELIVERED". Looks risky (question 4).
 Done when: all pass on today's code and each fails under its sabotage.
 
