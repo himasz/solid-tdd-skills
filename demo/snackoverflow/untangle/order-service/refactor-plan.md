@@ -1,6 +1,6 @@
 # Refactor plan: order-service
 
-Status: draft, reviewed, waiting for human approval
+Status: approved by ebrahimzidan, 2026-12-13 (I skipped, agreed)
 Starts from: 5e3142e (tests locked, step 4 decisions recorded)    Branch: untangle/order-service
 Safety net: the 25 locked tests in src/test/java/com/snackoverflow (PlacingOrdersTest, MoneyRulesTest,
 ReceiptsTest, EdgesAndFailuresTest, OddBehaviourTest, SideEffectsTest, WebLayerDoorsTest) and
