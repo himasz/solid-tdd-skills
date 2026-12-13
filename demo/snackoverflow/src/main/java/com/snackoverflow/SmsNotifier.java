@@ -4,9 +4,14 @@ import com.snackoverflow.vendor.SmsSender;
 
 /** Tells the customer about their order by text message. */
 final class SmsNotifier {
+    private final SmsSender sms;
+
+    SmsNotifier(SmsSender sms) {
+        this.sms = sms;
+    }
 
     void orderPlaced(Order order) {
-        new SmsSender().send(order.phone(),
+        sms.send(order.phone(),
                 "SnackOverflow: order #" + order.id() + " confirmed, total " + Money.format(order.totalCents()));
     }
 }

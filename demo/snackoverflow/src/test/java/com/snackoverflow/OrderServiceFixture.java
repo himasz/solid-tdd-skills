@@ -7,6 +7,6 @@ final class OrderServiceFixture {
     private OrderServiceFixture() {}
 
     static OrderService service(Clock clock) {
-        return new OrderService(clock);
+        return SnackOverflowApp.orderService(clock);
     }
 }

@@ -1,22 +1,20 @@
 package com.snackoverflow;
 
-import java.time.Clock;
-
 /** Places orders and moves them through delivery, by coordinating the parts that do each job. */
 public class OrderService {
     private final PriceCalculator prices;
     private final ReceiptPrinter receipts;
-    private final Payments payments = new Payments();
-    private final MySqlOrderRepository orders = new MySqlOrderRepository();
-    private final SmsNotifier notifier = new SmsNotifier();
+    private final Payments payments;
+    private final MySqlOrderRepository orders;
+    private final SmsNotifier notifier;
 
-    public OrderService() {
-        this(Clock.systemDefaultZone());
-    }
-
-    OrderService(Clock clock) {
-        this.prices = new PriceCalculator(clock);
-        this.receipts = new ReceiptPrinter(prices);
+    OrderService(PriceCalculator prices, ReceiptPrinter receipts, Payments payments,
+                 MySqlOrderRepository orders, SmsNotifier notifier) {
+        this.prices = prices;
+        this.receipts = receipts;
+        this.payments = payments;
+        this.orders = orders;
+        this.notifier = notifier;
     }
 
     public Order placeOrder(OrderRequest request) {

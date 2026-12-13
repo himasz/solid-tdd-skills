@@ -7,9 +7,13 @@ import java.util.Map;
 
 /** Saves orders and their status in MySQL. */
 final class MySqlOrderRepository {
+    private final MySqlDatabase db;
+
+    MySqlOrderRepository(MySqlDatabase db) {
+        this.db = db;
+    }
 
     Order save(OrderRequest request, long total, String status) {
-        MySqlDatabase db = new MySqlDatabase("orders");
         Map<String, Object> row = new LinkedHashMap<>();
         row.put("phone", request.phone());
         row.put("items", request.items().size());
@@ -20,6 +24,6 @@ final class MySqlOrderRepository {
     }
 
     void updateStatus(long orderId, String status) {
-        new MySqlDatabase("orders").update(orderId, "status", status);
+        db.update(orderId, "status", status);
     }
 }
