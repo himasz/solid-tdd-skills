@@ -1,6 +1,6 @@
 # Test plan: order-service
 
-Status: draft, reviewed, waiting for human approval
+Status: approved by ebrahimzidan, 2026-12-13 (batch mode: keep going between test stages)
 Code: `OrderService` (placeOrder, printReceipt, pickUp, markDelivered), called by `CustomerApi.checkout`
 and `CourierApi.pickedUp` / `delivered`
 Tests run with: `mvn -q test`    Baseline: 0 tests, green, about 2 s (2026-12-13)
@@ -40,10 +40,10 @@ Cart used below unless stated: 2 × "Falafel wrap" at 2500 cents and 1 × "Cola"
 
 ### Stage 0: clock seam
 Why: the code reads the real date, so no test can pick the day the discount depends on.
-- [ ] Add a package-private constructor `OrderService(Clock clock)`. The public no-arg
+- [x] Add a package-private constructor `OrderService(Clock clock)`. The public no-arg
       constructor becomes `this(Clock.systemDefaultZone())`. Both `LocalDate.now()` calls become
       `LocalDate.now(clock)`. Nothing else changes; `CustomerApi` and `CourierApi` are untouched.
-- [ ] Add `OrderServiceFixture` (test code): starts `VendorSimulator`, builds
+- [x] Add `OrderServiceFixture` (test code): starts `VendorSimulator`, builds
       `new OrderService(clock)` for a given day, stops the simulator afterwards. No tests yet.
 Done when: production callers are unchanged, everything compiles, the suite is green (0 tests).
 
